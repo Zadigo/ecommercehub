@@ -22,7 +22,7 @@ buf lint
 buf generate
 
 cd gen
-go mod init stripeapi/gen
+go mod init ecommercehub/gen
 go mod tidy
 cd ..
 

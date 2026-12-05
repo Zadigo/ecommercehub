@@ -2,8 +2,21 @@ syntax = "proto3";
 
 package purchase.v1;
 
-service PurchaseService {} 
+service PurchaseService {
+    rpc CreatePurchase (CreatePurchaseRequest) returns (CreatePurchaseResponse);
+}
 
-service ExampleRequest {}
+enum PaymentTarget {
+    PAYMENT_TARGET_UNSPECIFIED = 0;
+    PAYMENT_TARGET_STRIPE = 1;
+    PAYMENT_TARGET_KLARNA = 2;
+}
 
-message ExampleResponse {}
+message CreatePurchaseRequest {
+    string product_id = 1;
+    PaymentTarget target = 2; // The payment method to use e.g. Stripe, Klarna
+}
+
+message CreatePurchaseResponse {
+    string id = 1;
+}
