@@ -15,7 +15,7 @@ type HttpApp struct {
 func (h *HttpApp) Start(ctx context.Context) error {
 	slog.Info("Starting HTTP server...")
 
-	server := http.Server{
+	server := &http.Server{
 		Addr:    ":8000",
 		Handler: chi.NewRouter(),
 	}
