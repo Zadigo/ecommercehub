@@ -1,0 +1,4 @@
+name: stripe
+debug: true
+host: localhost
+port: 9001

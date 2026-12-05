@@ -4,8 +4,15 @@
     "description": "Schema to configure yaml files for Golang microservices",
     "$id": "service-schema-json",
     "type": "object",
-    "required": ["name", "providers"],
+    "required": ["name", "port"],
     "properties": {
+        "host": {
+            "type": "string",
+            "default": "localhost"
+        },
+        "port": {
+            "type": "integer"
+        },
         "name": {
             "type": "string",
             "description": "The name of the micro-service",

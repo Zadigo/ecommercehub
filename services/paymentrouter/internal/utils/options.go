@@ -19,6 +19,8 @@ type Provider struct {
 type ServiceSettings struct {
 	Name      string     `yaml:"name"`
 	Debug     bool       `yaml:"debug"`
+	Host      string     `yaml:"host"`
+	Port      string     `yaml:"port"`
 	Providers []Provider `yaml:"providers"`
 	rootDir   string     `yaml:"-"`
 }

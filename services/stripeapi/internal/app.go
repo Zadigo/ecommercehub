@@ -37,7 +37,7 @@ func (a *App) Start(ctx context.Context) error {
 		return fmt.Errorf("Could not start TCP server %s", err)
 	}
 
-	slog.Info("Starting gRPC server...", "port", port)
+	slog.Info("Starting RPC server...", "port", port)
 
 	defer listener.Close()
 
@@ -73,6 +73,7 @@ func (a *App) Start(ctx context.Context) error {
 			// RateLimitUnary(limiter), // 4. needs the caller from auth; cheap, drops floods early
 			// ValidationUnary,         // 5. only well-formed requests reach the handler
 		),
+
 		grpc.ChainStreamInterceptor(recoveryStream),
 	)
 
@@ -96,7 +97,7 @@ func (a *App) Start(ctx context.Context) error {
 			grpcServer.Stop()
 		}
 
-		slog.Info("gRPC server stopped")
+		slog.Info("RPC server stopped")
 		return nil
 	}
 }

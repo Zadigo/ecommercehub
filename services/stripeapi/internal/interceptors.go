@@ -17,7 +17,7 @@ import (
 	pb "ecommercehub/gen/customerpurchase/v1"
 )
 
-func recoveryUnary(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (response interface{}, err error) {
+func recoveryUnary(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (response any, err error) {
 	defer func() {
 		if r := recover(); r != nil {
 			slog.Error("Panic recovered", "method", info.FullMethod, "panic", r, "stack", string(debug.Stack()))

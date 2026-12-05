@@ -1,5 +1,6 @@
 name: some-simple-name
 debug: true
+port: 8000
 
 providers:
   - name: stripe
