@@ -1,5 +1,6 @@
 name: some-simple-name
+debug: true
 
-config:
-  address: https://example.com
-  debug: true
+providers:
+  - name: stripe
+    address: https://example.com

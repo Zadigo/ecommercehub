@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 
+	"paymentrouter/internal/app"
 	"paymentrouter/internal/grpcclient"
 	"paymentrouter/internal/utils"
 )
@@ -15,10 +16,15 @@ func preStart() (*utils.ServiceSettings, error) {
 func main() {
 	ctx := context.Background()
 
-	settings, err := preStart()
-	rpcConnections := grpcclient.NewGrpcConnections(ctx)
-	rpcConnections.Stripe = grpcclient.LoadConnection("stripe", "http://localhost:9001", settings)
+	if settings, err := preStart(); err != nil {
+		panic(err)
+	} else {
+		rpcConnections := grpcclient.NewGrpcConnections(ctx)
+		rpcConnections.Stripe = grpcclient.LoadConnection(utils.GetProvider(utils.PROVIDER_STRIPE, settings), settings)
+	}
 
+	httpApp := app.NewHttpApp(ctx)
+	err := httpApp.Start(ctx)
 	if err != nil {
 		panic(err)
 	}

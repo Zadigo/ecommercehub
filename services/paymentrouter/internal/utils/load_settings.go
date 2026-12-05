@@ -6,14 +6,19 @@ import (
 	"github.com/goccy/go-yaml"
 )
 
-type ServiceConfig struct {
-	Address string
-	Debug   bool
+const (
+	PROVIDER_STRIPE string = "stripe"
+)
+
+type Provider struct {
+	Name    string `yaml:"name"`
+	Address string `yaml:"address"`
 }
 
 type ServiceSettings struct {
-	Name   string
-	Config ServiceConfig
+	Name      string     `yaml:"name"`
+	Debug     bool       `yaml:"debug"`
+	Providers []Provider `yaml:"providers"`
 }
 
 func LoadSettings() (*ServiceSettings, error) {
@@ -26,4 +31,13 @@ func LoadSettings() (*ServiceSettings, error) {
 		}
 		return settings, nil
 	}
+}
+
+func GetProvider(name string, settings *ServiceSettings) *Provider {
+	for _, item := range settings.Providers {
+		if item.Name == name {
+			return &item
+		}
+	}
+	return nil
 }

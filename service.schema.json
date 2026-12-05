@@ -4,7 +4,7 @@
     "description": "Schema to configure yaml files for Golang microservices",
     "$id": "service-schema-json",
     "type": "object",
-    "required": ["name", "config"],
+    "required": ["name", "providers"],
     "properties": {
         "name": {
             "type": "string",
@@ -12,19 +12,30 @@
             "minLength": 5,
             "pattern": "^[a-z\\-]+$"
         },
-        "config": {
-            "type": "object",
-            "description": "The overall configuration for the micro-service",
-            "properties": {
-                "address": {
-                    "type": "string",
-                    "pattern": "^https?:\\/\\/.*\\.\\w+$",
-                    "description": "The service address"
-                },
-                "debug": {
-                    "type": "boolean",
-                    "description": "Enable debug mode",
-                    "default": true
+        "debug": {
+            "type": "boolean",
+            "description": "Enable debug mode",
+            "default": true
+        },
+        "providers": {
+            "type": "array",
+            "description": "Providers used by the micro-service",
+            "items": {
+                "type": "object",
+                "description": "The overall configuration for the micro-service",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "The provider name",
+                        "enum": [
+                            "stripe", "klarna", "paypal "
+                        ]
+                    },
+                    "address": {
+                        "type": "string",
+                        "pattern": "^https?:\\/\\/.*\\.\\w+$",
+                        "description": "The service address"
+                    }
                 }
             }
         }
