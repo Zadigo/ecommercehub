@@ -2,7 +2,7 @@ package internal
 
 import (
 	"context"
-	pb "customerpurchase/gen/customerpurchase/v1"
+	pb "ecommercehub/gen/customerpurchase/v1"
 	"fmt"
 	"log/slog"
 	"net"
