@@ -1,0 +1,140 @@
+# RestFrameWork
+# https://www.django-rest-framework.org/
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.TokenAuthentication'
+    ],
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema'
+}
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=1440),
+    'SLIDING_TOKEN_REFRESH_LIFETIME': timedelta(days=1),
+    'SLIDING_TOKEN_LIFETIME': timedelta(days=30),
+    'SLIDING_TOKEN_REFRESH_LIFETIME_LATE_USER': timedelta(days=1),
+    'SLIDING_TOKEN_LIFETIME_LATE_USER': timedelta(days=30),
+    'UPDATE_LAST_LOGIN': True,
+    'AUTH_HEADER_TYPES': ['Token']
+}
+
+
+# Locales
+
+LOCALE_PATHS = [
+    BASE_DIR / 'locale'
+]
+
+LANGUAGE_CODE = 'fr'
+
+
+# Emailing
+
+EMAIL_HOST = env('EMAIL_HOST', default='smtp.gmail.com')
+
+EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='')
+
+EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
+
+EMAIL_USE_TLS = True
+
+EMAIL_PORT = 587
+
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='webmaster@localhost')
+
+
+# Sites
+
+SITE_ID = 1
+
+
+# Redis default user requires a default
+# password to establish the connection:
+# https://github.com/redis/redis/issues/13437
+
+REDIS_HOST = env('REDIS_HOST', default='127.0.0.1')
+
+REDIS_PASSWORD = env('REDIS_PASSWORD')
+
+
+# Caching
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+        'LOCATION': REDIS_URL,
+        'KEY_PREFIX': 'ecommerce-shop'
+    }
+}
+
+if env('USES_HTTP_SCHEME', default='http') == 'https':
+    SESSION_COOKIE_SECURE = True
+
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+    SECURE_PROXY_SSL_HEADERSSL_REDIRECT = True
+
+
+# Stripe
+
+if DEBUG:
+    stripe.api_key = env('STRIPE_TEST_SECRET_KEY')
+else:
+    stripe.api_key = env('STRIPE_PRODUCTION_SECRET_KEY')
+
+
+# Graphene
+
+GRAPHENE = {
+    'SCHEMA': 'shopapi.schema.schema',
+    'TESTING_ENDPOINT': 'graphql/'
+}
+
+
+# CORS
+# https://github.com/adamchainz/django-cors-headers
+
+CORS_ALLOW_ALL_ORIGINS = False
+
+CORS_ALLOW_CREDENTIALS = True
+
+CORS_ALLOWED_ORIGIN_REGEXES = []
+
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:5173',
+    'http://localhost:3000',
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost:5173',
+    'http://localhost:3000'
+]
+
+
+# Debug
+
+INTERNAL_IPS = ['127.0.0.1']
+
+
+# Huey
+# https://huey.readthedocs.io/en/latest/contrib.html
+
+HUEY = {
+    'huey_class': 'huey.RedisHuey',
+    'name': 'prosite',
+    'immediate': env.bool('HUEY_ALWAYS_EAGER', False),
+    'immediate_use_memory': False,
+    'connection': {
+        'url': REDIS_URL,
+    },
+    'consumer': {
+        'workers': 4,
+    },
+}
+
+TASKS = {
+    'default': {
+        'BACKEND': 'huey.contrib.djhuey.tasks_backend.HueyBackend',
+    }
+}

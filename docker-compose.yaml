@@ -1,0 +1,30 @@
+services:
+  shopapi:
+    build: ./services/shopapi
+    container_name: app_shopapi
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.shopapi.entrypoints=websecure
+      - traefik.http.routers.shopapi.rule=Host(`example.com`)
+      - traefik.http.routers.shopapi.tls=true
+      - traefik.http.routers.shopapi.tls.certresolver=production
+      - traefik.http.services.shopapi-service.loadbalancer.server.port=8000
+      - traefik.http.routers.shopapi.middlewares=https-redirect
+      - traefik.http.middlewares.https-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.https-redirect.redirectscheme.permanent=true
+    environment:
+      DJANGO_DEBUG: "true"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,example.com
+    volumes:
+      - ./services/shopapi:/code
+      - ./services/shopapi/media:/code/media:rw
+    networks:
+      - ecommerce
+
+volumes:
+  ShopApi:
+
+networks:
+  ecommerce:
+    driver: bridge

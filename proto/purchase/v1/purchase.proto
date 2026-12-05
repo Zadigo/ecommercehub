@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package purchase.v1;
+
+service PurchaseService {} 
+
+service ExampleRequest {}
+
+message ExampleResponse {}

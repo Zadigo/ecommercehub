@@ -1,0 +1,20 @@
+exampleapi:
+    build: ./services/exampleapi
+    container_name: app_exampleapi
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.exampleapi.entrypoints=websecure
+      - traefik.http.routers.exampleapi.rule=Host(`example.com`)
+      - traefik.http.routers.exampleapi.tls=true
+      - traefik.http.routers.exampleapi.tls.certresolver=production
+      - traefik.http.services.exampleapi-service.loadbalancer.server.port=8000
+      - traefik.http.routers.exampleapi.middlewares=https-redirect
+      - traefik.http.middlewares.https-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.https-redirect.redirectscheme.permanent=true
+    env_file:
+      - ./docker/environment/django.env
+    volumes:
+      - ./exampleapi:/code
+      - ./exampleapi/media:/code/media:rw
+    networks:
+      - ecommerce
