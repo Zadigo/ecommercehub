@@ -1,0 +1,15 @@
+$kind: grpc-request
+url: "{{rpcAddress}}"
+methodPath: customerpurchase.v1.PurchaseService.CreatePurchase
+methodDescriptor: CpMDChljdXN0b21lcnB1cmNoYXNlX3YxLnByb3RvEhNjdXN0b21lcnB1cmNoYXNlLnYxIlIKFUNyZWF0ZVB1cmNoYXNlUmVxdWVzdBIWCgpwcm9kdWN0X2lkGAEgASgJQgIQARIhCgZ0YXJnZXQYAiABKA4yDVBheW1lbnRUYXJnZXRCAhABIigKFkNyZWF0ZVB1cmNoYXNlUmVzcG9uc2USDgoCaWQYASABKAlCAhABKmUKDVBheW1lbnRUYXJnZXQSHgoaUEFZTUVOVF9UQVJHRVRfVU5TUEVDSUZJRUQQABIZChVQQVlNRU5UX1RBUkdFVF9TVFJJUEUQARIZChVQQVlNRU5UX1RBUkdFVF9LTEFSTkEQAjJ8Cg9QdXJjaGFzZVNlcnZpY2USaQoOQ3JlYXRlUHVyY2hhc2USKi5jdXN0b21lcnB1cmNoYXNlLnYxLkNyZWF0ZVB1cmNoYXNlUmVxdWVzdBorLmN1c3RvbWVycHVyY2hhc2UudjEuQ3JlYXRlUHVyY2hhc2VSZXNwb25zZQ==
+message:
+  content: |-
+    {
+        "product_id": "consectetur",
+        "target": "PAYMENT_TARGET_STRIPE"
+    }
+settings: {}
+schema:
+  source: file
+  location: /Volumes/Coding/Projects/Websites/ecommercehub/proto/customerpurchase/v1/customerpurchase.proto
+order: 1000

@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 17ca46a6-be6c-4365-b60b-55b38e1d648e
+
+localResources:
+  specs:
+    - ../proto/customerpurchase/v1/customerpurchase.proto
