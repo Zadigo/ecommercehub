@@ -5,6 +5,7 @@ go 1.27.4
 require customerpurchase/gen v0.0.0
 
 require (
+	github.com/go-chi/chi/v5 v5.5.0 // indirect
 	golang.org/x/net v0.60.0 // indirect
 	golang.org/x/sys v0.48.0 // indirect
 	golang.org/x/text v0.42.0 // indirect

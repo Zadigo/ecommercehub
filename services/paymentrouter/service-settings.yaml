@@ -1,0 +1,5 @@
+name: some-simple-name
+
+config:
+  address: https://example.com
+  debug: true

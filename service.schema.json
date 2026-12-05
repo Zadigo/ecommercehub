@@ -1,0 +1,32 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Service schema configuration schema",
+    "description": "Schema to configure yaml files for Golang microservices",
+    "$id": "service-schema-json",
+    "type": "object",
+    "required": ["name", "config"],
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "The name of the micro-service",
+            "minLength": 5,
+            "pattern": "^[a-z\\-]+$"
+        },
+        "config": {
+            "type": "object",
+            "description": "The overall configuration for the micro-service",
+            "properties": {
+                "address": {
+                    "type": "string",
+                    "pattern": "^https?:\\/\\/.*\\.\\w+$",
+                    "description": "The service address"
+                },
+                "debug": {
+                    "type": "boolean",
+                    "description": "Enable debug mode",
+                    "default": true
+                }
+            }
+        }
+    }
+}
