@@ -3,10 +3,10 @@ module stripeapi
 go 1.27.4
 
 require (
+	customerpurchase/gen v0.0.0
 	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/google/uuid v1.6.0
 	google.golang.org/grpc v1.85.0
-	ecommercehub/gen v0.0.0
 )
 
 require (
@@ -17,4 +17,4 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 )
 
-replace ecommercehub/gen => ../../gen
+replace customerpurchase/gen => ../../gen

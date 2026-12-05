@@ -3,4 +3,5 @@ go 1.27.4
 use (
 	./gen
 	./services/stripeapi
+	./services/paymentrouter
 )

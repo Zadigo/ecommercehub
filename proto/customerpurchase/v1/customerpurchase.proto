@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package purchase.v1;
+package customerpurchase.v1;
 
 service PurchaseService {
     rpc CreatePurchase (CreatePurchaseRequest) returns (CreatePurchaseResponse);

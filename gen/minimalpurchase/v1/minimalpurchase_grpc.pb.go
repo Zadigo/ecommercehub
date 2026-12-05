@@ -2,9 +2,9 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             (unknown)
-// source: proto/purchase/v1/purchase.proto
+// source: minimalpurchase/v1/minimalpurchase.proto
 
-package purchasev1
+package minimalpurchasev1
 
 import (
 	context "context"
@@ -19,7 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PurchaseService_CreatePurchase_FullMethodName = "/purchase.v1.PurchaseService/CreatePurchase"
+	PurchaseService_CreatePurchase_FullMethodName = "/minimalpurchase.v1.PurchaseService/CreatePurchase"
 )
 
 // PurchaseServiceClient is the client API for PurchaseService service.
@@ -108,7 +108,7 @@ func _PurchaseService_CreatePurchase_Handler(srv interface{}, ctx context.Contex
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var PurchaseService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "purchase.v1.PurchaseService",
+	ServiceName: "minimalpurchase.v1.PurchaseService",
 	HandlerType: (*PurchaseServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
@@ -117,5 +117,5 @@ var PurchaseService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "proto/purchase/v1/purchase.proto",
+	Metadata: "minimalpurchase/v1/minimalpurchase.proto",
 }
