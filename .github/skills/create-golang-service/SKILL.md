@@ -57,6 +57,6 @@ go mod tidy   # pulls google.golang.org/grpc and protobuf
 cd ..
 
 go work init ./gen ./services/<project-to-link-1> ./services/<project-to-link-2>
+```
 
-```
-```
+Create a folder called `internal` in the project and also a `tests` folder.
