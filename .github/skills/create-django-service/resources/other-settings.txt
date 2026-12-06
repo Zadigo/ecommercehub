@@ -138,3 +138,9 @@ TASKS = {
         'BACKEND': 'huey.contrib.djhuey.tasks_backend.HueyBackend',
     }
 }
+
+
+# Prometheus
+# https://github.com/django-commons/django-prometheus
+
+PROMETHEUS_METRIC_NAMESPACE = "project"

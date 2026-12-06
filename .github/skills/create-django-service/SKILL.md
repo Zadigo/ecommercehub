@@ -34,9 +34,14 @@ uv add pytest pytest-django pytest-timeout pytest-aio pytest-reportlog pytest-pl
 
 1. Create `<project-path>/.vscode` code folder and copy the content of [/resources/template-settings.json](./resources/template-settings.json) into it
 2. Create `conftest.py` file in the project root and copy the content from [/resources/template-confest.txt](./resources/template-conftest.txt)
-3. Run `uv` to install the packages in [/resources/django-packages.json](./resources/django-packages.json)
+3. Create `<project-path>/<project-name>/metrics.py` file and copy the contents of [/resources/template-metrics.txt](./resources/template-metrics.txt)
+4. Run `uv` to install the packages in [/resources/django-packages.json](./resources/django-packages.json)
+5. Finalize the project with `python manage.py migrate`
+
 <!-- 4. Add these packages in INSTALLED_APPS: corsheaders, drf_spectacular, debug_toolbar, import_export, storages, django_celery_beat, django_filters, rest_framework, rest_framework.authtoken, graphene_django, oauth2_provider, oauth_dcr, -->
+
 <!-- 5. Update the MIDDLEWARE with "corsheaders.middleware.CorsMiddleware" and "debug_toolbar.middleware.DebugToolbarMiddleware" ensuring that middleware order is correct -->
+
 <!-- 6. Copy the values of [/resources/other-settings.txt](./resources/other-settings.txt) -->
 
 ## Step 3: Update infrastructure
@@ -48,6 +53,7 @@ After creating the service, update the docker-compose.yaml using the update-infr
 Remember to always use uv for running Django commands.
 
 For example:
+
 ```Shell
 uv run python manage.py runserver
 ```
