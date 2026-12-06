@@ -47,6 +47,7 @@ func (h *HttpApp) SendMessage(ctx context.Context) {
 		err := conn.Invoke(ctx, pb.PurchaseService_CreatePurchase_FullMethodName, &pb.CreatePurchaseRequest{ProductIds: []string{"1"}, Target: pb.PaymentTarget_PAYMENT_TARGET_STRIPE}, msg)
 
 		if err != nil {
+			h.options.GetCustomMetrics().FailedRpcConnection.WithLabelValues("stripe", pb.PurchaseService_CreatePurchase_FullMethodName).Inc()
 			slog.Error("Error sending message", "error", err)
 		} else {
 			slog.Info("Got message", "message", msg.Id)

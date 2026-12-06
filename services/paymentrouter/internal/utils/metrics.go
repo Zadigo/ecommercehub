@@ -6,8 +6,9 @@ import (
 )
 
 type CustomMetrics struct {
-	CorsRejections   prometheus.Counter
-	NumberOfPayments *prometheus.CounterVec
+	CorsRejections      prometheus.Counter
+	NumberOfPayments    *prometheus.CounterVec
+	FailedRpcConnection *prometheus.CounterVec
 }
 
 func NewCustomMetrics(metricsRegistry *prometheus.Registry) *CustomMetrics {
@@ -21,8 +22,10 @@ func NewCustomMetrics(metricsRegistry *prometheus.Registry) *CustomMetrics {
 		NumberOfPayments: factory.NewCounterVec(prometheus.CounterOpts{
 			Name: "number_of_payments",
 			Help: "Number of events that requested a payment to a given backend",
-		}, []string{
-			"backend",
-		}),
+		}, []string{"backend"}),
+		FailedRpcConnection: factory.NewCounterVec(prometheus.CounterOpts{
+			Name: "failed_rpc_connection",
+			Help: "Number of failed RPC connections",
+		}, []string{"backend", "method"}),
 	}
 }
