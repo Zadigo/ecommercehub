@@ -1,0 +1,14 @@
+$kind: graphql-request
+url: "{{shopApi}}"
+query: |
+  {
+      allClothes {
+          id
+          name
+      }
+  }
+variables: ""
+settings: {}
+schema:
+  source: auto
+order: 1000

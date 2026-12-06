@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django_prometheus",
     "oauth2_provider",
+    "graphene_django",
     "shop",
 ]
 
@@ -132,3 +133,9 @@ GRPCSERVER = {
 # https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL
 
 LOGIN_URL = "/admin"
+
+
+# Graphene
+# https://docs.graphene-python.org/projects/django/en/latest/installation/
+
+GRAPHENE = {"SCHEMA": "shopapi.schema.schema"}

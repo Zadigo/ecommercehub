@@ -15,29 +15,12 @@ message: |-
 auth:
   type: oauth2
   credentials:
-    addTokenTo: queryParams
-    clientId: "{{Client ID}}"
+    addTokenTo: header
+    clientId: qQ0gpEssdRkQujFWY1ZftlkRZOHdDRELk53JjMP9
     clientSecret: 21ePlcosmC2H0hAzX5QJxQE7NRpW8CA8VK8xGAYre7HsGPp0Je7FaJx4nVQHR8uth7CTN5sXF1A8CHyRDYUzppUhvj5wihdQAsP65XfU1IvsclBGRPhMrfjH11qGqgcG
-    tokenName: ShopMCP
-    grant_type: authorization_code
-    redirect_uri: http://localhost:8000/granted/
-    authUrl: http://localhost:8000/o/authorize
-    accessTokenUrl: http://localhost:8000/o/token/
-    authRequestParams:
-      - key: code_challenge
-        value: Kj9XfAzwSrHYo5mL7x4EswqYOjW3x4hYdy1sU9fJf3k
-        enabled: true
-        send_as: request_url
-      - key: code_challenge_method
-        value: S256
-        enabled: true
-        send_as: request_url
-    tokenRequestParams:
-      - key: code_verifier
-        value: -7pMObvvSbbkf6jG6gXjpgaeEVEAAUd~y-d1Z~jcI2a
-        enabled: true
-        send_as: request_body
-    refreshRequestParams: []
+    tokenName: Shop MCP
+    grant_type: client_credentials
+    accessTokenUrl: http://127.0.0.1:8000/o/token/
 settings:
   version: auto
 order: 1000

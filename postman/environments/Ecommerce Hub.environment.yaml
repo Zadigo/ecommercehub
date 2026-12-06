@@ -4,9 +4,11 @@ values:
     value: ''
   - key: httpAddress
     value: ''
-  - key: shopApi
+  - key: shopRpc
     value: ''
   - key: shopMcp
     value: ''
   - key: Client ID
     secret: true
+  - key: shopApi
+    value: ''
