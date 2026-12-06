@@ -2,9 +2,9 @@
 
 Django service scaffold using SQLite for local development. No shop-specific models or endpoints have been added.
 
-# Project flow
+# Core flow
 
-> [!NOTE] Quick overview the internal project flow
+> [!NOTE] ✏️ Quick overview the internal project flow
 > Illustrates the internal project logic flow for the shop API
 
 # Commands

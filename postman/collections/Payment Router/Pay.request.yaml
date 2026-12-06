@@ -1,5 +1,4 @@
 $kind: http-request
-name: Payment Router
 description: ""
 url: "{{httpAddress}}pay"
 method: POST
@@ -12,4 +11,4 @@ body:
         "product_id": "1",
         "amount": 15.1
     }
-order: 3000
+order: 1000

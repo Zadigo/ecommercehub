@@ -6,11 +6,13 @@ import (
 	"fmt"
 	"log/slog"
 	"net"
+	"net/http"
 	"strconv"
 	"stripeapi/internal/models"
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/redis/go-redis/v9"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/keepalive"
@@ -20,6 +22,20 @@ type App struct {
 	options *models.ProviderOptions
 	router  *chi.Mux
 	redisDb *redis.Client
+}
+
+func (a *App) StartHttp(ctx context.Context, chError chan<- error) error {
+	a.router = chi.NewRouter()
+
+	a.router.Get("/metrics", func(w http.ResponseWriter, r *http.Request) {
+		promhttp.HandlerFor(a.options.Prometheus, promhttp.HandlerOpts{}).ServeHTTP(w, r)
+	})
+
+	go func() {
+		chError <- http.ListenAndServe(fmt.Sprintf(":%s", a.options.Port), a.router)
+	}()
+	slog.Info("HTTP server started")
+	return nil
 }
 
 func (a *App) Start(ctx context.Context) error {
@@ -83,6 +99,9 @@ func (a *App) Start(ctx context.Context) error {
 	go func() {
 		errCh <- grpcServer.Serve(listener)
 	}()
+
+	// Start the HTTP server
+	// a.StartHttp(ctx, errCh)
 
 	select {
 	case err := <-errCh:

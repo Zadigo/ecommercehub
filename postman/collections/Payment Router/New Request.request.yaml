@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{httpAddress}}metrics"
+method: GET
+headers:
+  Origin: http://localhost:3000
+order: 4000
