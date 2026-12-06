@@ -6,12 +6,14 @@ import (
 	"log/slog"
 	"net/http"
 	"paymentrouter/internal/grpcclient"
+	"paymentrouter/internal/utils"
 
 	"github.com/go-chi/chi/v5"
 )
 
 type HttpApp struct {
 	router      *chi.Mux
+	options     *utils.ServiceSettings
 	connections *grpcclient.GrpcConnections
 }
 
@@ -52,8 +54,12 @@ func (h *HttpApp) SendMessage(ctx context.Context) {
 	}
 }
 
-func NewHttpApp(ctx context.Context, connections *grpcclient.GrpcConnections) *HttpApp {
-	app := &HttpApp{connections: connections}
+func (h *HttpApp) GetOptions() *utils.ServiceSettings {
+	return h.options
+}
+
+func NewHttpApp(ctx context.Context, options *utils.ServiceSettings, connections *grpcclient.GrpcConnections) *HttpApp {
+	app := &HttpApp{connections: connections, options: options}
 	app.loadRoutes()
 	return app
 }

@@ -12,7 +12,7 @@ func TestLoadSettings(t *testing.T) {
 	ctx := t.Context()
 	ctx = context.WithValue(ctx, "rootDir", "..")
 	t.Run("should load settings file", func(t *testing.T) {
-		settings, err := utils.LoadSettings("..")
+		settings, err := utils.LoadSettings("..", nil)
 
 		assert.NoError(t, err)
 		assert.NotNil(t, settings)
