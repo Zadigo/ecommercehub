@@ -2,7 +2,6 @@ package app
 
 import (
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -22,20 +21,11 @@ func (a *HttpApp) loadRoutes() {
 	a.router.Use(middleware.Throttle(1000))
 	a.router.Use(middleware.Timeout(60 * time.Second))
 
-	a.router.Route("/v1/", func(r chi.Router) {
-		r.Post("/pay", func(w http.ResponseWriter, r *http.Request) {
-			a.options.GetCustomMetrics().NumberOfPayments.WithLabelValues("stripe").Inc()
-			a.SendMessage(r.Context())
-			w.WriteHeader(http.StatusOK)
-		})
+	baseHandler := &BaseHandler{app: a}
 
-		r.Get("/providers", func(w http.ResponseWriter, r *http.Request) {
-			providers := []string{}
-			for _, c := range a.connections.Conns {
-				providers = append(providers, c.Target())
-			}
-			w.Write([]byte(strings.Join(providers, ",")))
-		})
+	a.router.Route("/v1/", func(r chi.Router) {
+		r.Post("/pay", baseHandler.DoPayment)
+		r.Get("/providers", baseHandler.GetProviders)
 
 		r.Get("/metrics", func(w http.ResponseWriter, r *http.Request) {
 			promhttp.HandlerFor(a.options.GetMetricsRegistry(), promhttp.HandlerOpts{}).ServeHTTP(w, r)

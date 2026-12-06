@@ -11,14 +11,18 @@ type CustomMetrics struct {
 }
 
 func NewCustomMetrics(metricsRegistry *prometheus.Registry) *CustomMetrics {
+	factory := promauto.With(metricsRegistry)
+
 	return &CustomMetrics{
-		CorsRejections: promauto.With(metricsRegistry).NewCounter(prometheus.CounterOpts{
-			Name:      "cors_errors",
-			Namespace: "go_router",
+		CorsRejections: factory.NewCounter(prometheus.CounterOpts{
+			Name: "cors_errors",
+			Help: "Number of failed requests due to CORS errors",
 		}),
-		NumberOfPayments: promauto.With(metricsRegistry).NewCounterVec(prometheus.CounterOpts{
-			Name:      "number_of_payments",
-			Namespace: "go_router",
-		}, []string{}),
+		NumberOfPayments: factory.NewCounterVec(prometheus.CounterOpts{
+			Name: "number_of_payments",
+			Help: "Number of events that requested a payment to a given backend",
+		}, []string{
+			"backend",
+		}),
 	}
 }

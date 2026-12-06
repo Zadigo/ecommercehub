@@ -46,10 +46,16 @@ func (s *ServiceSettings) GetRootDir() string {
 
 func LoadSettings(rootDir string, metrics *prometheus.Registry) (*ServiceSettings, error) {
 	path := filepath.Join(rootDir, "service-settings.yaml")
+
 	if content, err := os.Open(path); err != nil {
 		return nil, err
 	} else {
-		settings := &ServiceSettings{rootDir: rootDir, prometheusMetrics: metrics}
+		settings := &ServiceSettings{
+			rootDir:           rootDir,
+			prometheusMetrics: metrics,
+			customMetrics:     NewCustomMetrics(metrics),
+		}
+
 		if err := yaml.NewDecoder(content).Decode(settings); err != nil {
 			return nil, err
 		}
