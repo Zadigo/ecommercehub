@@ -1,6 +1,48 @@
-# shopapi
+# Shop Api
+
+Django service scaffold using SQLite for local development. No shop-specific models or endpoints have been added.
+
+# Project flow
+
+> [!NOTE] Quick overview the internal project flow
+> Illustrates the internal project logic flow for the shop API
 
 # Commands
+
+## Setup
+
+```Shell
+uv sync # Install runtime + dev + tests dependencies
+
+uv run python manage.py migrate
+
+uv run python manage.py runserver
+```
+
+## Tests
+
+```Shell
+uv run pytest -n auto                    # Full test suite (parallelized)
+
+uv run pytest -n auto -k "jsonrpc"       # Filter by keyword
+
+uv run pytest tests/test_e2e.py::TextExampleThing::test_example_test  # Single test
+
+uv run pytest -n auto --cov --cov-report=term-missing                    # With coverage
+```
+
+## Linting and formatting
+
+```Shell
+
+uv run ruff check .           # Lint
+
+uv run ruff check . --fix     # Lint with auto-fix
+
+uv run ruff format .          # Format
+
+uv run ruff format . --check  # Check formatting
+```
 
 ## Generate protocol buffer code
 
@@ -11,16 +53,7 @@
 uv run python -m grpc_tools.protoc --proto_path=./proto --python_out=./ --grpc_python_out=./ ./customerpurchase/v1/customerpurchase.proto
 ```
 
-Django service scaffold using SQLite for local development. No shop-specific models or endpoints have been added.
-
-Run locally:
-
-```sh
-export DJANGO_DEBUG=true
-uv sync
-uv run python manage.py migrate
-uv run python manage.py runserver
-```
+## Production
 
 From the repository root, `docker compose up --build shopapi` starts the
 development server; run migrations with `docker compose run --rm shopapi uv run --no-sync python manage.py migrate`. The existing Traefik host

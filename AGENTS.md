@@ -64,12 +64,11 @@ Implements the files (Docker, Kubernetes) for hosting the services on different 
 
 [The main architecture markdown file](./docs/main-architecture.md) explains the whole architecture of the project. The [mini architecture file](./docs/mini-architecture.md) gives a condensed overview of the global architecture of the project.
 
-# Commands 
+# Commands
 
 ## Setup
 
-```Shell
-```
+Read the *#commands* section of each project README file to understand how to setup each project individually.
 
 ## Production
 
