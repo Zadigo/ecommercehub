@@ -22,12 +22,22 @@ auth:
     grant_type: authorization_code
     redirect_uri: http://localhost:8000/granted/
     authUrl: http://localhost:8000/o/authorize
-    accessTokenUrl: http://localhost:8000/o/
+    accessTokenUrl: http://localhost:8000/o/token/
     authRequestParams:
       - key: code_challenge
         value: Kj9XfAzwSrHYo5mL7x4EswqYOjW3x4hYdy1sU9fJf3k
         enabled: true
         send_as: request_url
+      - key: code_challenge_method
+        value: S256
+        enabled: true
+        send_as: request_url
+    tokenRequestParams:
+      - key: code_verifier
+        value: -7pMObvvSbbkf6jG6gXjpgaeEVEAAUd~y-d1Z~jcI2a
+        enabled: true
+        send_as: request_body
+    refreshRequestParams: []
 settings:
   version: auto
 order: 1000
