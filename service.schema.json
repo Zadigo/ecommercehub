@@ -40,7 +40,7 @@
                     },
                     "address": {
                         "type": "string",
-                        "pattern": "^https?:\\/\\/.*\\.\\w+$",
+                        "pattern": "^[a-z\\-]+:?\\d?\\.?\\w+$",
                         "description": "The service address"
                     }
                 }
