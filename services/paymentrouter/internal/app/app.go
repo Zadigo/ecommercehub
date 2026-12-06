@@ -42,7 +42,7 @@ func (h *HttpApp) Start(ctx context.Context) error {
 func (h *HttpApp) SendMessage(ctx context.Context) {
 	for _, conn := range h.connections.Conns {
 		msg := new(pb.CreatePurchaseResponse)
-		err := conn.Invoke(ctx, pb.PurchaseService_CreatePurchase_FullMethodName, &pb.CreatePurchaseRequest{ProductId: "1", Target: pb.PaymentTarget_PAYMENT_TARGET_STRIPE}, msg)
+		err := conn.Invoke(ctx, pb.PurchaseService_CreatePurchase_FullMethodName, &pb.CreatePurchaseRequest{ProductIds: []string{"1"}, Target: pb.PaymentTarget_PAYMENT_TARGET_STRIPE}, msg)
 
 		if err != nil {
 			slog.Error("Error sending message", "error", err)

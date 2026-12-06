@@ -4,6 +4,7 @@ package customerpurchase.v1;
 
 service PurchaseService {
     rpc CreatePurchase (CreatePurchaseRequest) returns (CreatePurchaseResponse);
+    rpc GetCustomerInfo (GetCustomerInfoRequest) returns (GetCustomerInfoResponse);
 }
 
 enum PaymentTarget {
@@ -12,11 +13,29 @@ enum PaymentTarget {
     PAYMENT_TARGET_KLARNA = 2;
 }
 
+/**
+ * Request used to create a new purchase using a selected
+ * payment method. The backends listen to these requests and if the
+ * backend that matches the target will handle it.
+ */
 message CreatePurchaseRequest {
-    string product_id = 1;
+    repeated string product_ids = 1; // A list of product IDs for the payment
     PaymentTarget target = 2; // The payment method to use e.g. Stripe, Klarna
 }
 
 message CreatePurchaseResponse {
+    string id = 1;
+}
+
+/**
+ * Request to get customer information that can be
+ * used to auto-complete customer information on certain
+ * backends like Stripe (e.g. email, delivery address)
+ */
+message GetCustomerInfoRequest {
+    string id = 1;
+}
+
+message GetCustomerInfoResponse {
     string id = 1;
 }

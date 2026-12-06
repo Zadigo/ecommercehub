@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PurchaseService_CreatePurchase_FullMethodName = "/customerpurchase.v1.PurchaseService/CreatePurchase"
+	PurchaseService_CreatePurchase_FullMethodName  = "/customerpurchase.v1.PurchaseService/CreatePurchase"
+	PurchaseService_GetCustomerInfo_FullMethodName = "/customerpurchase.v1.PurchaseService/GetCustomerInfo"
 )
 
 // PurchaseServiceClient is the client API for PurchaseService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type PurchaseServiceClient interface {
 	CreatePurchase(ctx context.Context, in *CreatePurchaseRequest, opts ...grpc.CallOption) (*CreatePurchaseResponse, error)
+	GetCustomerInfo(ctx context.Context, in *GetCustomerInfoRequest, opts ...grpc.CallOption) (*GetCustomerInfoResponse, error)
 }
 
 type purchaseServiceClient struct {
@@ -47,11 +49,22 @@ func (c *purchaseServiceClient) CreatePurchase(ctx context.Context, in *CreatePu
 	return out, nil
 }
 
+func (c *purchaseServiceClient) GetCustomerInfo(ctx context.Context, in *GetCustomerInfoRequest, opts ...grpc.CallOption) (*GetCustomerInfoResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCustomerInfoResponse)
+	err := c.cc.Invoke(ctx, PurchaseService_GetCustomerInfo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PurchaseServiceServer is the server API for PurchaseService service.
 // All implementations must embed UnimplementedPurchaseServiceServer
 // for forward compatibility.
 type PurchaseServiceServer interface {
 	CreatePurchase(context.Context, *CreatePurchaseRequest) (*CreatePurchaseResponse, error)
+	GetCustomerInfo(context.Context, *GetCustomerInfoRequest) (*GetCustomerInfoResponse, error)
 	mustEmbedUnimplementedPurchaseServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedPurchaseServiceServer struct{}
 
 func (UnimplementedPurchaseServiceServer) CreatePurchase(context.Context, *CreatePurchaseRequest) (*CreatePurchaseResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreatePurchase not implemented")
+}
+func (UnimplementedPurchaseServiceServer) GetCustomerInfo(context.Context, *GetCustomerInfoRequest) (*GetCustomerInfoResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCustomerInfo not implemented")
 }
 func (UnimplementedPurchaseServiceServer) mustEmbedUnimplementedPurchaseServiceServer() {}
 func (UnimplementedPurchaseServiceServer) testEmbeddedByValue()                         {}
@@ -104,6 +120,24 @@ func _PurchaseService_CreatePurchase_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PurchaseService_GetCustomerInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCustomerInfoRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PurchaseServiceServer).GetCustomerInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PurchaseService_GetCustomerInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PurchaseServiceServer).GetCustomerInfo(ctx, req.(*GetCustomerInfoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PurchaseService_ServiceDesc is the grpc.ServiceDesc for PurchaseService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var PurchaseService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreatePurchase",
 			Handler:    _PurchaseService_CreatePurchase_Handler,
+		},
+		{
+			MethodName: "GetCustomerInfo",
+			Handler:    _PurchaseService_GetCustomerInfo_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
