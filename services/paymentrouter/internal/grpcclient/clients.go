@@ -11,7 +11,7 @@ import (
 )
 
 type GrpcConnections struct {
-	Stripe *grpc.ClientConn
+	Conns []*grpc.ClientConn
 }
 
 func NewGrpcConnections(ctx context.Context) *GrpcConnections {
@@ -34,8 +34,8 @@ func LoadConnection(provider *utils.Provider, settings *utils.ServiceSettings) *
 
 		conn, err = NewSecuredGrpcClient(provider.Address, &tls.Config{}, priv, "key-1")
 	} else {
+		slog.Warn("Using RPC server in insecure mode", "addr", provider.Address)
 		conn, err = NewInsecureGrpcClient(provider.Address)
-		slog.Warn("Using RPC server in insecure mode")
 	}
 
 	if err != nil {

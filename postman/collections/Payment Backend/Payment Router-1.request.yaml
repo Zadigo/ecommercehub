@@ -1,0 +1,15 @@
+$kind: http-request
+name: Payment Router
+description: ""
+url: "{{httpAddress}}pay"
+method: POST
+headers:
+  Origin: http://localhost:3000
+body:
+  type: json
+  content: |-
+    {
+        "product_id": "1",
+        "amount": 15.1
+    }
+order: 3000

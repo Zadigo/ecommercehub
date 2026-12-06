@@ -31,12 +31,14 @@ func main() {
 	} else {
 		ctx = context.WithValue(ctx, "rootDir", settings.GetRootDir())
 		rpcConnections := grpcclient.NewGrpcConnections(ctx)
-		rpcConnections.Stripe = grpcclient.LoadConnection(utils.GetProvider(utils.PROVIDER_STRIPE, settings), settings)
-	}
 
-	httpApp := app.NewHttpApp(ctx)
-	err := httpApp.Start(ctx)
-	if err != nil {
-		panic(err)
+		stripe := grpcclient.LoadConnection(utils.GetProvider(utils.PROVIDER_STRIPE, settings), settings)
+		rpcConnections.Conns = append(rpcConnections.Conns, stripe)
+
+		httpApp := app.NewHttpApp(ctx, rpcConnections)
+		err := httpApp.Start(ctx)
+		if err != nil {
+			panic(err)
+		}
 	}
 }

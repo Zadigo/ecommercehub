@@ -7,6 +7,7 @@ import (
 	"encoding/pem"
 	"errors"
 	"fmt"
+	"log/slog"
 	"os"
 	"time"
 
@@ -78,5 +79,6 @@ func NewInsecureGrpcClient(addr string) (*grpc.ClientConn, error) {
 		return nil, fmt.Errorf("grpc client: %w", err)
 	}
 
+	slog.Info("Created insecure connection", "conn", conn.CanonicalTarget())
 	return conn, nil
 }

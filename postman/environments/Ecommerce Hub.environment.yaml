@@ -2,3 +2,5 @@ name: Ecommerce Hub
 values:
   - key: rpcAddress
     value: ''
+  - key: httpAddress
+    value: ''

@@ -4,4 +4,4 @@ port: 8000
 
 providers:
   - name: stripe
-    address: https://example.com
+    address: localhost:9001
