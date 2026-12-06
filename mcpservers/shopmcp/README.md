@@ -14,7 +14,9 @@
 ```Shell
 uv sync # Install runtime + dev + tests dependencies
 
-uv run fastmcp run
+fastmcp run app.py --transport http --port 8001 # Run MCP HTTP transport
+
+fastmcp run # Run STDIO transport
 ```
 
 ## Tests

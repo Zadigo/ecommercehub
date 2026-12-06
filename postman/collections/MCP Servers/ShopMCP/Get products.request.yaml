@@ -1,0 +1,14 @@
+$kind: mcp-request
+transport: sse
+url: "{{shopMcp}}"
+message: |-
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "get_all_products",
+      "arguments": {}
+    }
+  }
+settings:
+  version: auto
+order: 1000

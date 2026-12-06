@@ -35,6 +35,7 @@ If the project's main top folder does not exist, create it then follow these ste
    2. Replace `(Project Production Observations)` with observations related to the framework production obligations
    3. You can add additional useful observations in the `Notes` of the readme in regards to the framework that was used to create the project
 9. Add a `.gitignore` file at the root with all the basic files or folder structures to ignore when pushing to git
+10. Add a `fastmcp.json` file at the root of the project with the content of [/resources/template-fastmcp.json](./resources/template-fastmcp.json)
 
 ### Step 2.2: Install uv and dependencies
 
@@ -48,7 +49,7 @@ uv add factory-boy faker pytest pytest-timeout pytest-aio pytest-reportlog pytes
 
 1. Create `<project-path>/.vscode` code folder and copy the content of [/resources/template-settings.json](./resources/template-settings.json) into it.
 2. Create `conftest.py` file in the project root and copy the content from [/resources/template-confest.txt](./resources/template-conftest.txt) into it
-3. Create `<project-path>/<project-name>/metrics.py` file and copy the contents of [/resources/template-metrics.txt](./resources/template-metrics.txt) into it
+3. Create `<project-path>/metrics.py` file and copy the contents of [/resources/template-metrics.txt](./resources/template-metrics.txt) into it
 4. Run `uv` to install the main required packages in [/resources/django-packages.json](./resources/fastmcp-packages.json)
 
 <!-- ## Step 3: Update infrastructure

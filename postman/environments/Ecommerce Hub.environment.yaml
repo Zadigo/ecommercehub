@@ -6,3 +6,5 @@ values:
     value: ''
   - key: shopApi
     value: ''
+  - key: shopMcp
+    value: ''

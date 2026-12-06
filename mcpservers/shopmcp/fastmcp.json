@@ -1,0 +1,18 @@
+{
+    "$schema": "https://gofastmcp.com/public/schemas/fastmcp.json/v1.json",
+    "source": {
+        "path": "app.py",
+        "entrypoint": "mcp",
+        "type": "filesystem"
+    },
+    "environment": {
+        "dependencies": [
+            "polars",
+            "huey",
+            "fastparquet",
+            "redis",
+            "pyarrow",
+            "aiofiles"
+        ]
+    }
+}
