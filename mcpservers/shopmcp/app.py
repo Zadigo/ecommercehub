@@ -1,7 +1,6 @@
 from contextlib import asynccontextmanager
 
 from fastmcp import FastMCP
-from fastmcp.apps.file_upload import FileUpload
 from fastmcp.server.auth import JWTVerifier, MultiAuth, OAuthProxy
 from fastmcp.server.middleware.caching import ResponseCachingMiddleware
 from fastmcp.server.providers import FileSystemProvider
@@ -11,24 +10,24 @@ from utils import BASE_DIR, logger
 
 upstream_verifier = JWTVerifier(
     jwks_uri="https://login.example.com/.well-known/jwks.json",
-    issuer="https://login.example.com",
+    issuer="http://localhost:8000",
     audience="shopmcp",
 )
 
 auth = MultiAuth(
     server=OAuthProxy(
-        upstream_authorization_endpoint="https://login.example.com/oauth/authorize",
-        upstream_token_endpoint="https://login.example.com/oauth/token",
+        upstream_authorization_endpoint="http://localhost:8000/o/authorize",
+        upstream_token_endpoint="http://localhost:8000/o/token",
         upstream_client_id="shopmcp",
         upstream_client_secret="secret",
         token_verifier=upstream_verifier,
-        base_url="https://my-server.com",
+        base_url="http://localhost:8000",
     ),
     verifiers=[
         JWTVerifier(
             jwks_uri="https://internal-issuer.example.com/.well-known/jwks.json",
             issuer="https://internal-issuer.example.com",
-            audience="my-mcp-server",
+            audience="ecommercehub",
         ),
     ],
 )

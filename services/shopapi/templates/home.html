@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block container %}
+<div class="my-5">
+    <form class="card">
+        {% csrf_token %}
+        
+        <div class="card-body">
+            <input type="text" class="form-control" placeholder="Enter something">
+            <button class="btn btn-primary mt-2">Submit</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

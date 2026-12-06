@@ -3,12 +3,31 @@ transport: sse
 url: "{{shopMcp}}"
 message: |-
   {
-    "method": "tools/call",
+    "method": "prompts/get",
     "params": {
-      "name": "get_all_products",
-      "arguments": {}
+      "name": "create_new_product_product",
+      "arguments": {
+        "name": "some name",
+        "price": "5"
+      }
     }
   }
+auth:
+  type: oauth2
+  credentials:
+    addTokenTo: queryParams
+    clientId: "{{Client ID}}"
+    clientSecret: 21ePlcosmC2H0hAzX5QJxQE7NRpW8CA8VK8xGAYre7HsGPp0Je7FaJx4nVQHR8uth7CTN5sXF1A8CHyRDYUzppUhvj5wihdQAsP65XfU1IvsclBGRPhMrfjH11qGqgcG
+    tokenName: ShopMCP
+    grant_type: authorization_code
+    redirect_uri: http://localhost:8000/granted/
+    authUrl: http://localhost:8000/o/authorize
+    accessTokenUrl: http://localhost:8000/o/
+    authRequestParams:
+      - key: code_challenge
+        value: Kj9XfAzwSrHYo5mL7x4EswqYOjW3x4hYdy1sU9fJf3k
+        enabled: true
+        send_as: request_url
 settings:
   version: auto
 order: 1000

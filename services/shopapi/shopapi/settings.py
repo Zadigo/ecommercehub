@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django_prometheus",
+    "oauth2_provider",
     "shop",
 ]
 
@@ -44,7 +45,7 @@ ROOT_URLCONF = "shopapi.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -125,3 +126,9 @@ GRPCSERVER = {
     "async": False,  # Default: False, if True then gRPC server will start in ASYNC mode
     "reflection": False,  # Default: False, enables reflection on a gRPC Server (https://grpc.io/docs/guides/reflection/)
 }
+
+
+# Login
+# https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL
+
+LOGIN_URL = "/admin"
