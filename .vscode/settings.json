@@ -3,5 +3,17 @@
         "service.schema.json": [
             "*/**/service-settings.yaml"
         ]
-    }
+    },
+    "python-envs.pythonProjects": [
+        {
+            "path": "services/cartapi",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        },
+        {
+            "path": "services/shopapi",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
 }

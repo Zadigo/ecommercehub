@@ -22,6 +22,27 @@ services:
     networks:
       - ecommerce
 
+  cartapi:
+    build: ./services/cartapi
+    container_name: app_cartapi
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.cartapi.entrypoints=websecure
+      - traefik.http.routers.cartapi.rule=Host(`example.com`)
+      - traefik.http.routers.cartapi.tls=true
+      - traefik.http.routers.cartapi.tls.certresolver=production
+      - traefik.http.services.cartapi-service.loadbalancer.server.port=8000
+      - traefik.http.routers.cartapi.middlewares=https-redirect
+      - traefik.http.middlewares.https-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.https-redirect.redirectscheme.permanent=true
+    env_file:
+      - ./docker/environment/django.env
+    volumes:
+      - ./services/cartapi:/code
+      - ./services/cartapi/media:/code/media:rw
+    networks:
+      - ecommerce
+
 volumes:
   ShopApi:
 

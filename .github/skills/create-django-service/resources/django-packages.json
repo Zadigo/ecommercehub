@@ -29,5 +29,8 @@
     "stripe",
     "twisted[http2,tls]",
     "unidecode",
-    "whitenoise"
+    "whitenoise",
+    "djangogrpcframework",
+    "grpcio",
+    "grpcio-tools"
 ]
