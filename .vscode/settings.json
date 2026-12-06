@@ -1,4 +1,12 @@
 {
+    "[python]": {
+        "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "always",
+            "source.unusedImports": "always",
+            "source.sort.json": "always",
+            "source.organizeImports.ruff": "always"
+        }
+    },
     "yaml.schemas": {
         "service.schema.json": [
             "*/**/service-settings.yaml"

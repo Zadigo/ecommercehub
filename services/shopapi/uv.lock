@@ -503,6 +503,15 @@ wheels = [
 ]
 
 [[package]]
+name = "defusedxml"
+version = "0.7.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/0f/d5/c66da9b79e5bdb124974bfe172b4daf3c984ebd9c2a06e2b8a4dc7331c72/defusedxml-0.7.1.tar.gz", hash = "sha256:1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69", size = 75520, upload-time = "2021-03-08T10:59:26.269Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl", hash = "sha256:a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61", size = 25604, upload-time = "2021-03-08T10:59:24.45Z" },
+]
+
+[[package]]
 name = "diff-match-patch"
 version = "20241021"
 source = { registry = "https://pypi.org/simple" }
@@ -647,6 +656,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/ae/be/925c17cf9aab449c9f6eb798c9710e398a78a763d862c44367fd65f51a6f/django_import_export-4.4.6.tar.gz", hash = "sha256:b56c22bab6ff192a4cb788492ff15deb0163a603fb19ad2bd7ec9b182b26520e", size = 2261770, upload-time = "2026-11-19T18:12:50.109Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/4f/45/9ed19ba3d5be2ae93c518db7a9682df3944f66836cf85c24c81f2589001f/django_import_export-4.4.6-py3-none-any.whl", hash = "sha256:cd847cb7db0cb76dcd5d129263b9a8630062c2f7d849183a7303ee1e1e0f9ab4", size = 162200, upload-time = "2026-11-19T18:12:48.212Z" },
+]
+
+[[package]]
+name = "django-modern-rpc"
+version = "2.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "defusedxml" },
+    { name = "django" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c3/61/d01903219adfd31f54ce8a83a48adaf52e4c4340beac681e4e108208ddbc/django_modern_rpc-2.2.0.tar.gz", hash = "sha256:2a58dad9ca2313382e5e85c2333594ed28fe06aae1652c3f3ab183d4ffcaf09a", size = 34297, upload-time = "2026-11-09T21:07:20.433Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4a/61/ca86f45ac282680d2ab1d3791e17e1f824dc36e6d84a58ac91e1ddfc7c4b/django_modern_rpc-2.2.0-py3-none-any.whl", hash = "sha256:f5fea218cd0a1f118881ed9cd7033d89d083934d6dd56cfc1f667acb31eb9a06", size = 47095, upload-time = "2026-11-09T21:07:19.061Z" },
 ]
 
 [[package]]
@@ -1826,6 +1849,7 @@ dependencies = [
     { name = "django-filter" },
     { name = "django-imagekit" },
     { name = "django-import-export" },
+    { name = "django-modern-rpc" },
     { name = "django-oauth-toolkit" },
     { name = "django-oauth-toolkit-dcr" },
     { name = "django-redis" },
@@ -1877,6 +1901,7 @@ requires-dist = [
     { name = "django-filter", specifier = ">=26.2" },
     { name = "django-imagekit", specifier = ">=6.1.1" },
     { name = "django-import-export", specifier = ">=4.4.6" },
+    { name = "django-modern-rpc", specifier = ">=2.2.0" },
     { name = "django-oauth-toolkit", specifier = ">=3.4.2" },
     { name = "django-oauth-toolkit-dcr", specifier = ">=0.1.0" },
     { name = "django-redis", specifier = ">=7.0.0" },

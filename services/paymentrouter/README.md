@@ -37,10 +37,11 @@ Add other Go service modules to the workspace as needed.
 ```mermaid
 flowchart LR
 
-R(Router) --> E(Event)
+H(Request) --> |http|R(Router)
+R --> E(Event)
 E <--> |grpc|M(Stripe)
 E <--> |grpc|K(Klarna)
-R --> |http| D(Django)
+R --> |grpc| D(Django)
 D --> P(Postgres)
 ```
 
