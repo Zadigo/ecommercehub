@@ -4,7 +4,7 @@ import faker
 from factory import LazyAttribute
 from factory.django import DjangoModelFactory
 
-from shop import models
+from shop.models import Clothe
 
 NAMES = [
     "Mini-jupe à paillettes",
@@ -29,7 +29,7 @@ dynamic_names = faker.providers.DynamicProvider("names", elements=NAMES)
 
 class FactoryClothe(DjangoModelFactory):
     class Meta:
-        model = models.Clothe
+        model = Clothe
         django_get_or_create = ("name",)
 
     name = LazyAttribute(lambda _: random.choice(NAMES))
