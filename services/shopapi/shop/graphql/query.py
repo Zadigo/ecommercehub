@@ -1,19 +1,13 @@
 import graphene
 from graphene.types import ResolveInfo
-from graphene_django import DjangoObjectType
 
+from shop.graphql.types import ClotheType
 from shop.models import Clothe
 
 
-class CategoryType(DjangoObjectType):
-    class Meta:
-        model = Clothe
-        fields = ("id", "name")
-
-
 class ClotheQuery(graphene.ObjectType):
-    all_clothes = graphene.List(CategoryType)
-    clothe_by_name = graphene.Field(CategoryType, name=graphene.String(required=True))
+    all_clothes = graphene.List(ClotheType)
+    clothe_by_name = graphene.Field(ClotheType, name=graphene.String(required=True))
 
     def resolve_all_clothes(root, info: ResolveInfo):
         return Clothe.objects.all()
