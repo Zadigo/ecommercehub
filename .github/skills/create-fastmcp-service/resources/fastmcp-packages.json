@@ -1,0 +1,14 @@
+[
+    "fastmcp[apps]",
+    "gunicorn",
+    "huey",
+    "httpx2",
+    "polars",
+    "psycopg[binary,pool]",
+    "redis",
+    "stripe",
+    "turboenv",
+    "twisted[http2,tls]",
+    "unidecode",
+    "whitenoise"
+]
