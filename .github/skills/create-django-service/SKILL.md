@@ -27,7 +27,7 @@ django-admin startproject <insert-name-here>
 ```Shell
 uv init --bare
 
-uv add django-browser-reload django-debug-toolbar django-watchfiles factory-boy faker pytest pytest-django pytest-timeout pytest-aio pytest-reportlog pytest-playwright pytest-env ruff --dev
+uv add django-browser-reload django-debug-toolbar django-watchfiles factory-boy faker pytest pytest-django pytest-timeout pytest-aio pytest-reportlog pytest-playwright pytest-env pytest-cov ruff --dev
 ```
 
 ### Step 2.2. Create subfolders

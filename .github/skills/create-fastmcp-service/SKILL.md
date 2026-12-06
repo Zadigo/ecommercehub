@@ -42,7 +42,7 @@ If the project's main top folder does not exist, create it then follow these ste
 ```Shell
 uv init --bare
 
-uv add factory-boy faker pytest pytest-timeout pytest-aio pytest-reportlog pytest-playwright pytest-env ruff --dev
+uv add factory-boy faker pytest pytest-timeout pytest-aio pytest-reportlog pytest-playwright pytest-env pytest-cov ruff --dev
 ```
 
 ### Step 2.3. Create other required files

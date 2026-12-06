@@ -3,13 +3,10 @@ transport: sse
 url: "{{shopMcp}}"
 message: |-
   {
-    "method": "prompts/get",
+    "method": "tools/call",
     "params": {
-      "name": "create_new_product_product",
-      "arguments": {
-        "name": "some name",
-        "price": "5"
-      }
+      "name": "get_all_products",
+      "arguments": {}
     }
   }
 auth:
