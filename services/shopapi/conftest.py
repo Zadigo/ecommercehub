@@ -21,6 +21,8 @@ def pytest_configure(config):
                 "django.contrib.messages",
                 "django.contrib.staticfiles",
                 "django_prometheus",
+                "oauth2_provider",
+                "graphene_django",
                 "shop",
             ],
             DATABASES={
@@ -30,6 +32,8 @@ def pytest_configure(config):
                 }
             },
             PROMETHEUS_METRIC_NAMESPACE="project",
+            ROOT_URLCONF="shopapi.urls",
+            GRAPHENE={"SCHEMA": "shopapi.schema.schema"},
         )
 
 

@@ -36,10 +36,19 @@ async def get_all_products() -> models.AllClothes:
 async def search_all_products(
     name: str, order_by: str | None = None, ascending: bool = True
 ) -> models.GraphqlResponse[models.SearchProducts]:
+    """
+    Use this tool tp search for products in the database. Products can
+    be searched by name.
+
+    Arguments:
+        name (str): Name to search for
+        order_by (str | None): Field to order by
+        ascending (bool): Sort order
+    """
     template = "query($name: String!, $orderBy: OrderbyEnum!, $ascending: Boolean!) { searchProducts(name: $name, orderBy: $orderBy, ascending: $ascending) { id name } }"
 
     variables = {"name": name, "ascending": ascending}
-    
+
     if order_by is None:
         variables["orderBy"] = "NAME"
     else:
@@ -81,4 +90,16 @@ async def modify_existing_product(name: str) -> Sequence[models.ProductModel]:
 @tool
 @metrics.REQUEST_TIME.time()
 async def delete_product(product_id: str) -> Sequence[models.ProductModel]:
+    return [models.ProductModel(name="Some name")]
+
+
+@tool
+@metrics.REQUEST_TIME.time()
+async def get_average_product_prices() -> Sequence[models.ProductModel]:
+    return [models.ProductModel(name="Some name")]
+
+
+@tool
+@metrics.REQUEST_TIME.time()
+async def get_product_price_statistics() -> Sequence[models.ProductModel]:
     return [models.ProductModel(name="Some name")]
