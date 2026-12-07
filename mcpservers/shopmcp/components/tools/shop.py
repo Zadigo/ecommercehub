@@ -33,6 +33,28 @@ async def get_all_products() -> models.AllClothes:
 
 @tool
 @metrics.REQUEST_TIME.time()
+async def search_all_products(
+    name: str, order_by: str | None = None, ascending: bool = True
+) -> models.GraphqlResponse[models.SearchProducts]:
+    template = "query($name: String!, $orderBy: OrderbyEnum!, $ascending: Boolean!) { searchProducts(name: $name, orderBy: $orderBy, ascending: $ascending) { id name } }"
+
+    variables = {"name": name, "ascending": ascending}
+    
+    if order_by is None:
+        variables["orderBy"] = "NAME"
+    else:
+        variables["orderBy"] = order_by.upper()
+
+    async with httpx2.AsyncClient() as client:
+        response = await client.post(
+            "http://localhost:8000/graphql/",
+            json={"query": template, "variables": variables},
+        )
+        return models.GraphqlResponse[models.SearchProducts](**response.json())
+
+
+@tool
+@metrics.REQUEST_TIME.time()
 async def get_product(name: str) -> Sequence[models.ProductModel]:
     return [models.ProductModel(name="Some name")]
 

@@ -9,6 +9,10 @@ class AllClothes(pydantic.BaseModel):
     allClothes: list[ProductModel] = pydantic.Field(...)
 
 
+class SearchProducts(pydantic.BaseModel):
+    searchProducts: list[ProductModel] = pydantic.Field(...)
+
+
 class _CreatedProductModel(pydantic.BaseModel):
     clothe: ProductModel | None = pydantic.Field(default=None)
 
