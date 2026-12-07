@@ -8,6 +8,8 @@ from fastmcp.tools import tool
 
 TEMPLATE = "query { $key { $fields } }"
 
+CREATE_TEMPLATE = "mutation($input: $mutationInput!) { createClothe(input: $input) { $key { $fields } errors { field messages } } }"
+
 
 async def get_unpaginated_products(
     key: str, fields: str
@@ -35,10 +37,17 @@ async def get_product(name: str) -> Sequence[models.ProductModel]:
     return [models.ProductModel(name="Some name")]
 
 
-@tool
-@metrics.REQUEST_TIME.time()
-async def create_new_product(name: str) -> Sequence[models.ProductModel]:
-    return [models.ProductModel(name="Some name")]
+# @tool
+# @metrics.REQUEST_TIME.time()
+# async def create_new_product(name: str) -> models.GraphqlResponse[models.CreateClothe]:
+#     template = "mutation($input: ClotheMutationInput!) { createClothe(input: $input) { clothe { id name } errors { field messages } } }"
+
+#     async with httpx2.AsyncClient() as client:
+#         response = await client.post(
+#             "http://localhost:8000/graphql/",
+#             json={"query": template, "variables": {"input": {"name": name}}},
+#         )
+#         return models.GraphqlResponse[models.CreateClothe](**response.json())
 
 
 @tool

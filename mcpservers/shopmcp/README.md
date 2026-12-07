@@ -17,6 +17,8 @@ uv sync # Install runtime + dev + tests dependencies
 fastmcp run app.py --transport http --port 8001 # Run MCP HTTP transport
 
 fastmcp run # Run STDIO transport
+
+npx @modelcontextprotocol/inspector /path/to/ecommercehub/mcpservers/shopmcp/app.py:mcp
 ```
 
 ## Tests

@@ -1,10 +1,12 @@
 import graphene
-from shop.graphql.mutation import ClotheMutation
+
+# from shop.graphql.mutation import ClotheMutation
 from shop.graphql.query import ClotheQuery
 
 
 class Mutation(graphene.ObjectType):
-    create_clothe = ClotheMutation.Field()
+    # create_clothe = ClotheMutation.Field()
+    pass
 
 
 class Query(ClotheQuery, graphene.ObjectType):
