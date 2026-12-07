@@ -6,6 +6,7 @@ from fastmcp.server.middleware.caching import ResponseCachingMiddleware
 from fastmcp.server.providers import FileSystemProvider
 from fastmcp.skills.provider import SkillsDirectoryProvider
 from key_value.aio.stores.redis import RedisStore
+from ui.shop import project_ui_app
 from utils import BASE_DIR, logger
 
 upstream_verifier = JWTVerifier(
@@ -59,7 +60,7 @@ mcp = FastMCP(
     on_duplicate="ignore",
     strict_input_validation=False,
     providers=[
-        # ui_app,
+        project_ui_app,
         FileSystemProvider(BASE_DIR.joinpath("components"), reload=True),
         SkillsDirectoryProvider(roots=BASE_DIR.joinpath(".claude", "skills")),
         # FileUpload(

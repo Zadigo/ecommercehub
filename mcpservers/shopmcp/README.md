@@ -18,6 +18,8 @@ fastmcp run app.py --transport http --port 8001 # Run MCP HTTP transport
 
 fastmcp run # Run STDIO transport
 
+fastmcp dev apps app.py # Run Fastmcp apps locally
+
 npx @modelcontextprotocol/inspector /path/to/ecommercehub/mcpservers/shopmcp/app.py:mcp
 ```
 
