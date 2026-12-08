@@ -72,6 +72,17 @@ Read the *#commands* section of each project README file to understand how to se
 
 ## Production
 
+```Shell
+terraform init
+
+terraform validate
+```
+
+```Shell
+
+ansible-playbook example.yaml
+```
+
 ### With Docker
 
 ### With Kubernetes

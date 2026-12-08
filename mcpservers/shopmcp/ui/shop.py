@@ -10,7 +10,6 @@ from prefab_ui.components import (
     ForEach,
     Grid,
     Row,
-    Separator,
     Text,
 )
 from prefab_ui.components.charts import BarChart, ChartSeries
@@ -28,29 +27,33 @@ async def display_all_products() -> PrefabApp:
             SHOPAPI_CLIENT,
             json={"query": query},
         )
+        response.raise_for_status()
         products = models.GraphqlResponse[models.AllClothes](**response.json())
 
     with (
-        PrefabApp(),
-        Column(gap=4, css_class="p-6") as view,
-        Grid(columns=[1, 12], gap=4),
-        Card(),
-        CardContent(),
+        PrefabApp(
+            state={"products": [p.model_dump() for p in products.data.allClothes]}
+        ) as app,
+        Column(gap=4, css_class="p-6"),
+        Grid(columns=[6, 6], gap=4),
     ):
-        with ForEach("notes") as note, Row(gap=2, align="center"):
-            Text(note.name, css_class="font-semibold")
-            Badge(note.id)
+        with (
+            Card(),
+            CardContent(),
+            ForEach("products") as product,
+            Row(gap=2, align="center"),
+        ):
+            Text(product.name, css_class="font-semibold")
+            Badge(product.id)
 
-        Separator()
+        with Card(), CardContent():
+            BarChart(
+                data=[{"price": 1}],
+                series=[
+                    ChartSeries(data_key="price", label="Price"),
+                ],
+                x_axis="price",
+                show_legend=True,
+            )
 
-    with PrefabApp(), Card(), CardContent():
-        BarChart(
-            data=[{"price": 1}],
-            series=[
-                ChartSeries(dataKey="price", label="Price"),
-            ],
-            xAxis="price",
-            showLegend=True,
-        )
-
-    return PrefabApp(view=view, state={"products": products.data.allClothes})
+    return app

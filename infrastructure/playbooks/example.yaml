@@ -1,0 +1,7 @@
+- name: simple_playbook
+  hosts:
+    - localhost
+  tasks:
+    - name: test task
+      command: echo "Hello"
+
