@@ -3,10 +3,16 @@ transport: sse
 url: "{{shopMcp}}"
 message: |-
   {
-    "method": "tools/call",
+    "method": "prompts/get",
     "params": {
-      "name": "get_all_products",
-      "arguments": {}
+      "name": "search_products",
+      "arguments": {
+        "name": "gogoogle",
+        "order_by": "PRICE",
+        "price_min": "15",
+        "start_date": "",
+        "end_date": "16/12/2026"
+      }
     }
   }
 auth:

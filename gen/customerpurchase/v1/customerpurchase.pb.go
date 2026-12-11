@@ -70,32 +70,32 @@ func (PaymentTarget) EnumDescriptor() ([]byte, []int) {
 	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{0}
 }
 
-// *
-// Request used to create a new purchase using a selected
-// payment method. The backends listen to these requests and if the
-// backend that matches the target will handle it.
-type CreatePurchaseRequest struct {
+type MainImage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ProductIds    []string               `protobuf:"bytes,1,rep,name=product_ids,json=productIds,proto3" json:"product_ids,omitempty"`               // A list of product IDs for the payment
-	Target        PaymentTarget          `protobuf:"varint,2,opt,name=target,proto3,enum=customerpurchase.v1.PaymentTarget" json:"target,omitempty"` // The payment method to use e.g. Stripe, Klarna
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Variant       string                 `protobuf:"bytes,2,opt,name=variant,proto3" json:"variant,omitempty"`
+	Thumbnail     string                 `protobuf:"bytes,3,opt,name=thumbnail,proto3" json:"thumbnail,omitempty"`
+	IsMainImage   bool                   `protobuf:"varint,4,opt,name=is_main_image,json=isMainImage,proto3" json:"is_main_image,omitempty"`
+	Original      string                 `protobuf:"bytes,5,opt,name=original,proto3" json:"original,omitempty"`
+	CreatedOn     string                 `protobuf:"bytes,6,opt,name=created_on,json=createdOn,proto3" json:"created_on,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreatePurchaseRequest) Reset() {
-	*x = CreatePurchaseRequest{}
+func (x *MainImage) Reset() {
+	*x = MainImage{}
 	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CreatePurchaseRequest) String() string {
+func (x *MainImage) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CreatePurchaseRequest) ProtoMessage() {}
+func (*MainImage) ProtoMessage() {}
 
-func (x *CreatePurchaseRequest) ProtoReflect() protoreflect.Message {
+func (x *MainImage) ProtoReflect() protoreflect.Message {
 	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -107,47 +107,351 @@ func (x *CreatePurchaseRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CreatePurchaseRequest.ProtoReflect.Descriptor instead.
-func (*CreatePurchaseRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use MainImage.ProtoReflect.Descriptor instead.
+func (*MainImage) Descriptor() ([]byte, []int) {
 	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *CreatePurchaseRequest) GetProductIds() []string {
+func (x *MainImage) GetName() string {
 	if x != nil {
-		return x.ProductIds
+		return x.Name
+	}
+	return ""
+}
+
+func (x *MainImage) GetVariant() string {
+	if x != nil {
+		return x.Variant
+	}
+	return ""
+}
+
+func (x *MainImage) GetThumbnail() string {
+	if x != nil {
+		return x.Thumbnail
+	}
+	return ""
+}
+
+func (x *MainImage) GetIsMainImage() bool {
+	if x != nil {
+		return x.IsMainImage
+	}
+	return false
+}
+
+func (x *MainImage) GetOriginal() string {
+	if x != nil {
+		return x.Original
+	}
+	return ""
+}
+
+func (x *MainImage) GetCreatedOn() string {
+	if x != nil {
+		return x.CreatedOn
+	}
+	return ""
+}
+
+type Product struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	MainImage     *MainImage             `protobuf:"bytes,3,opt,name=main_image,json=mainImage,proto3" json:"main_image,omitempty"`
+	Price         int32                  `protobuf:"varint,4,opt,name=price,proto3" json:"price,omitempty"`
+	SalePrice     int32                  `protobuf:"varint,5,opt,name=sale_price,json=salePrice,proto3" json:"sale_price,omitempty"`
+	UnitPrice     int32                  `protobuf:"varint,6,opt,name=unit_price,json=unitPrice,proto3" json:"unit_price,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Product) Reset() {
+	*x = Product{}
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Product) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Product) ProtoMessage() {}
+
+func (x *Product) ProtoReflect() protoreflect.Message {
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Product.ProtoReflect.Descriptor instead.
+func (*Product) Descriptor() ([]byte, []int) {
+	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Product) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Product) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Product) GetMainImage() *MainImage {
+	if x != nil {
+		return x.MainImage
 	}
 	return nil
 }
 
-func (x *CreatePurchaseRequest) GetTarget() PaymentTarget {
+func (x *Product) GetPrice() int32 {
+	if x != nil {
+		return x.Price
+	}
+	return 0
+}
+
+func (x *Product) GetSalePrice() int32 {
+	if x != nil {
+		return x.SalePrice
+	}
+	return 0
+}
+
+func (x *Product) GetUnitPrice() int32 {
+	if x != nil {
+		return x.UnitPrice
+	}
+	return 0
+}
+
+type CartItem struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Size          string                 `protobuf:"bytes,1,opt,name=size,proto3" json:"size,omitempty"`
+	Product       *Product               `protobuf:"bytes,2,opt,name=product,proto3" json:"product,omitempty"`
+	Total         int32                  `protobuf:"varint,3,opt,name=total,proto3" json:"total,omitempty"`
+	Quantity      int32                  `protobuf:"varint,4,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CartItem) Reset() {
+	*x = CartItem{}
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CartItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CartItem) ProtoMessage() {}
+
+func (x *CartItem) ProtoReflect() protoreflect.Message {
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CartItem.ProtoReflect.Descriptor instead.
+func (*CartItem) Descriptor() ([]byte, []int) {
+	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *CartItem) GetSize() string {
+	if x != nil {
+		return x.Size
+	}
+	return ""
+}
+
+func (x *CartItem) GetProduct() *Product {
+	if x != nil {
+		return x.Product
+	}
+	return nil
+}
+
+func (x *CartItem) GetTotal() int32 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *CartItem) GetQuantity() int32 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+type Items struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	Items         []*CartItem            `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Items) Reset() {
+	*x = Items{}
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Items) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Items) ProtoMessage() {}
+
+func (x *Items) ProtoReflect() protoreflect.Message {
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Items.ProtoReflect.Descriptor instead.
+func (*Items) Descriptor() ([]byte, []int) {
+	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *Items) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *Items) GetItems() []*CartItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+// *
+// Request used to create a new purchase using a selected
+// payment method. The backends listen to these requests and if the
+// backend that matches the target will handle it.
+type CreateIntentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        PaymentTarget          `protobuf:"varint,1,opt,name=target,proto3,enum=customerpurchase.v1.PaymentTarget" json:"target,omitempty"` // The payment method to use e.g. Stripe, Klarna
+	SessionId     string                 `protobuf:"bytes,2,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`                  // The session ID for the cart
+	Total         float32                `protobuf:"fixed32,3,opt,name=total,proto3" json:"total,omitempty"`
+	Items         *Items                 `protobuf:"bytes,4,opt,name=items,proto3" json:"items,omitempty"` // The items in the cart
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateIntentRequest) Reset() {
+	*x = CreateIntentRequest{}
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateIntentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateIntentRequest) ProtoMessage() {}
+
+func (x *CreateIntentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateIntentRequest.ProtoReflect.Descriptor instead.
+func (*CreateIntentRequest) Descriptor() ([]byte, []int) {
+	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CreateIntentRequest) GetTarget() PaymentTarget {
 	if x != nil {
 		return x.Target
 	}
 	return PaymentTarget_PAYMENT_TARGET_UNSPECIFIED
 }
 
-type CreatePurchaseResponse struct {
+func (x *CreateIntentRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *CreateIntentRequest) GetTotal() float32 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *CreateIntentRequest) GetItems() *Items {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type CreateIntentResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreatePurchaseResponse) Reset() {
-	*x = CreatePurchaseResponse{}
-	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[1]
+func (x *CreateIntentResponse) Reset() {
+	*x = CreateIntentResponse{}
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CreatePurchaseResponse) String() string {
+func (x *CreateIntentResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CreatePurchaseResponse) ProtoMessage() {}
+func (*CreateIntentResponse) ProtoMessage() {}
 
-func (x *CreatePurchaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[1]
+func (x *CreateIntentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -158,44 +462,292 @@ func (x *CreatePurchaseResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CreatePurchaseResponse.ProtoReflect.Descriptor instead.
-func (*CreatePurchaseResponse) Descriptor() ([]byte, []int) {
-	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{1}
+// Deprecated: Use CreateIntentResponse.ProtoReflect.Descriptor instead.
+func (*CreateIntentResponse) Descriptor() ([]byte, []int) {
+	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *CreatePurchaseResponse) GetId() string {
+func (x *CreateIntentResponse) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
+}
+
+type ShipmentInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Firstname     string                 `protobuf:"bytes,1,opt,name=firstname,proto3" json:"firstname,omitempty"`
+	Lastname      string                 `protobuf:"bytes,2,opt,name=lastname,proto3" json:"lastname,omitempty"`
+	AddressLine   string                 `protobuf:"bytes,3,opt,name=address_line,json=addressLine,proto3" json:"address_line,omitempty"`
+	City          string                 `protobuf:"bytes,4,opt,name=city,proto3" json:"city,omitempty"`
+	Country       string                 `protobuf:"bytes,5,opt,name=country,proto3" json:"country,omitempty"`
+	PostalCode    string                 `protobuf:"bytes,6,opt,name=postal_code,json=postalCode,proto3" json:"postal_code,omitempty"`
+	State         string                 `protobuf:"bytes,7,opt,name=state,proto3" json:"state,omitempty"`
+	Email         string                 `protobuf:"bytes,8,opt,name=email,proto3" json:"email,omitempty"`
+	Telephone     string                 `protobuf:"bytes,9,opt,name=telephone,proto3" json:"telephone,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShipmentInfo) Reset() {
+	*x = ShipmentInfo{}
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShipmentInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShipmentInfo) ProtoMessage() {}
+
+func (x *ShipmentInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShipmentInfo.ProtoReflect.Descriptor instead.
+func (*ShipmentInfo) Descriptor() ([]byte, []int) {
+	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ShipmentInfo) GetFirstname() string {
+	if x != nil {
+		return x.Firstname
+	}
+	return ""
+}
+
+func (x *ShipmentInfo) GetLastname() string {
+	if x != nil {
+		return x.Lastname
+	}
+	return ""
+}
+
+func (x *ShipmentInfo) GetAddressLine() string {
+	if x != nil {
+		return x.AddressLine
+	}
+	return ""
+}
+
+func (x *ShipmentInfo) GetCity() string {
+	if x != nil {
+		return x.City
+	}
+	return ""
+}
+
+func (x *ShipmentInfo) GetCountry() string {
+	if x != nil {
+		return x.Country
+	}
+	return ""
+}
+
+func (x *ShipmentInfo) GetPostalCode() string {
+	if x != nil {
+		return x.PostalCode
+	}
+	return ""
+}
+
+func (x *ShipmentInfo) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ShipmentInfo) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *ShipmentInfo) GetTelephone() string {
+	if x != nil {
+		return x.Telephone
+	}
+	return ""
+}
+
+type UpdateIntentRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Target          PaymentTarget          `protobuf:"varint,1,opt,name=target,proto3,enum=customerpurchase.v1.PaymentTarget" json:"target,omitempty"` // The payment method to use e.g. Stripe, Klarna
+	PaymentIntentId string                 `protobuf:"bytes,2,opt,name=payment_intent_id,json=paymentIntentId,proto3" json:"payment_intent_id,omitempty"`
+	CustomerId      string                 `protobuf:"bytes,3,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	Items           []*Items               `protobuf:"bytes,4,rep,name=items,proto3" json:"items,omitempty"`
+	Total           float32                `protobuf:"fixed32,5,opt,name=total,proto3" json:"total,omitempty"`
+	Shipment        *ShipmentInfo          `protobuf:"bytes,6,opt,name=shipment,proto3" json:"shipment,omitempty"`
+	PaymentMethod   string                 `protobuf:"bytes,7,opt,name=payment_method,json=paymentMethod,proto3" json:"payment_method,omitempty"`
+	CustomerEmail   string                 `protobuf:"bytes,8,opt,name=customer_email,json=customerEmail,proto3" json:"customer_email,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *UpdateIntentRequest) Reset() {
+	*x = UpdateIntentRequest{}
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateIntentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateIntentRequest) ProtoMessage() {}
+
+func (x *UpdateIntentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateIntentRequest.ProtoReflect.Descriptor instead.
+func (*UpdateIntentRequest) Descriptor() ([]byte, []int) {
+	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *UpdateIntentRequest) GetTarget() PaymentTarget {
+	if x != nil {
+		return x.Target
+	}
+	return PaymentTarget_PAYMENT_TARGET_UNSPECIFIED
+}
+
+func (x *UpdateIntentRequest) GetPaymentIntentId() string {
+	if x != nil {
+		return x.PaymentIntentId
+	}
+	return ""
+}
+
+func (x *UpdateIntentRequest) GetCustomerId() string {
+	if x != nil {
+		return x.CustomerId
+	}
+	return ""
+}
+
+func (x *UpdateIntentRequest) GetItems() []*Items {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *UpdateIntentRequest) GetTotal() float32 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *UpdateIntentRequest) GetShipment() *ShipmentInfo {
+	if x != nil {
+		return x.Shipment
+	}
+	return nil
+}
+
+func (x *UpdateIntentRequest) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
+}
+
+func (x *UpdateIntentRequest) GetCustomerEmail() string {
+	if x != nil {
+		return x.CustomerEmail
+	}
+	return ""
+}
+
+type UpdateIntentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateIntentResponse) Reset() {
+	*x = UpdateIntentResponse{}
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateIntentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateIntentResponse) ProtoMessage() {}
+
+func (x *UpdateIntentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateIntentResponse.ProtoReflect.Descriptor instead.
+func (*UpdateIntentResponse) Descriptor() ([]byte, []int) {
+	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{8}
 }
 
 // *
-// Request to get customer information that can be
-// used to auto-complete customer information on certain
-// backends like Stripe (e.g. email, delivery address)
-type GetCustomerInfoRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+// Data for capturing a payment
+type CaptureIntentRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Target          PaymentTarget          `protobuf:"varint,1,opt,name=target,proto3,enum=customerpurchase.v1.PaymentTarget" json:"target,omitempty"` // The payment method to use e.g. Stripe, Klarna
+	PaymentIntentId string                 `protobuf:"bytes,2,opt,name=payment_intent_id,json=paymentIntentId,proto3" json:"payment_intent_id,omitempty"`
+	CustomerId      string                 `protobuf:"bytes,3,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	Card            string                 `protobuf:"bytes,4,opt,name=card,proto3" json:"card,omitempty"`
+	SessionId       string                 `protobuf:"bytes,5,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	ClientIp        string                 `protobuf:"bytes,6,opt,name=client_ip,json=clientIp,proto3" json:"client_ip,omitempty"`
+	Token           string                 `protobuf:"bytes,7,opt,name=token,proto3" json:"token,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
-func (x *GetCustomerInfoRequest) Reset() {
-	*x = GetCustomerInfoRequest{}
-	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[2]
+func (x *CaptureIntentRequest) Reset() {
+	*x = CaptureIntentRequest{}
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetCustomerInfoRequest) String() string {
+func (x *CaptureIntentRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetCustomerInfoRequest) ProtoMessage() {}
+func (*CaptureIntentRequest) ProtoMessage() {}
 
-func (x *GetCustomerInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[2]
+func (x *CaptureIntentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -206,40 +758,81 @@ func (x *GetCustomerInfoRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetCustomerInfoRequest.ProtoReflect.Descriptor instead.
-func (*GetCustomerInfoRequest) Descriptor() ([]byte, []int) {
-	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{2}
+// Deprecated: Use CaptureIntentRequest.ProtoReflect.Descriptor instead.
+func (*CaptureIntentRequest) Descriptor() ([]byte, []int) {
+	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *GetCustomerInfoRequest) GetId() string {
+func (x *CaptureIntentRequest) GetTarget() PaymentTarget {
 	if x != nil {
-		return x.Id
+		return x.Target
+	}
+	return PaymentTarget_PAYMENT_TARGET_UNSPECIFIED
+}
+
+func (x *CaptureIntentRequest) GetPaymentIntentId() string {
+	if x != nil {
+		return x.PaymentIntentId
 	}
 	return ""
 }
 
-type GetCustomerInfoResponse struct {
+func (x *CaptureIntentRequest) GetCustomerId() string {
+	if x != nil {
+		return x.CustomerId
+	}
+	return ""
+}
+
+func (x *CaptureIntentRequest) GetCard() string {
+	if x != nil {
+		return x.Card
+	}
+	return ""
+}
+
+func (x *CaptureIntentRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *CaptureIntentRequest) GetClientIp() string {
+	if x != nil {
+		return x.ClientIp
+	}
+	return ""
+}
+
+func (x *CaptureIntentRequest) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
+}
+
+type CaptureIntentResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetCustomerInfoResponse) Reset() {
-	*x = GetCustomerInfoResponse{}
-	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[3]
+func (x *CaptureIntentResponse) Reset() {
+	*x = CaptureIntentResponse{}
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetCustomerInfoResponse) String() string {
+func (x *CaptureIntentResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetCustomerInfoResponse) ProtoMessage() {}
+func (*CaptureIntentResponse) ProtoMessage() {}
 
-func (x *GetCustomerInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[3]
+func (x *CaptureIntentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_customerpurchase_v1_customerpurchase_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -250,40 +843,92 @@ func (x *GetCustomerInfoResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetCustomerInfoResponse.ProtoReflect.Descriptor instead.
-func (*GetCustomerInfoResponse) Descriptor() ([]byte, []int) {
-	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *GetCustomerInfoResponse) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
+// Deprecated: Use CaptureIntentResponse.ProtoReflect.Descriptor instead.
+func (*CaptureIntentResponse) Descriptor() ([]byte, []int) {
+	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{10}
 }
 
 var File_customerpurchase_v1_customerpurchase_proto protoreflect.FileDescriptor
 
 const file_customerpurchase_v1_customerpurchase_proto_rawDesc = "" +
 	"\n" +
-	"*customerpurchase/v1/customerpurchase.proto\x12\x13customerpurchase.v1\"t\n" +
-	"\x15CreatePurchaseRequest\x12\x1f\n" +
-	"\vproduct_ids\x18\x01 \x03(\tR\n" +
-	"productIds\x12:\n" +
-	"\x06target\x18\x02 \x01(\x0e2\".customerpurchase.v1.PaymentTargetR\x06target\"(\n" +
-	"\x16CreatePurchaseResponse\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"(\n" +
-	"\x16GetCustomerInfoRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\")\n" +
-	"\x17GetCustomerInfoResponse\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id*e\n" +
+	"*customerpurchase/v1/customerpurchase.proto\x12\x13customerpurchase.v1\"\xb6\x01\n" +
+	"\tMainImage\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
+	"\avariant\x18\x02 \x01(\tR\avariant\x12\x1c\n" +
+	"\tthumbnail\x18\x03 \x01(\tR\tthumbnail\x12\"\n" +
+	"\ris_main_image\x18\x04 \x01(\bR\visMainImage\x12\x1a\n" +
+	"\boriginal\x18\x05 \x01(\tR\boriginal\x12\x1d\n" +
+	"\n" +
+	"created_on\x18\x06 \x01(\tR\tcreatedOn\"\xc0\x01\n" +
+	"\aProduct\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12=\n" +
+	"\n" +
+	"main_image\x18\x03 \x01(\v2\x1e.customerpurchase.v1.MainImageR\tmainImage\x12\x14\n" +
+	"\x05price\x18\x04 \x01(\x05R\x05price\x12\x1d\n" +
+	"\n" +
+	"sale_price\x18\x05 \x01(\x05R\tsalePrice\x12\x1d\n" +
+	"\n" +
+	"unit_price\x18\x06 \x01(\x05R\tunitPrice\"\x88\x01\n" +
+	"\bCartItem\x12\x12\n" +
+	"\x04size\x18\x01 \x01(\tR\x04size\x126\n" +
+	"\aproduct\x18\x02 \x01(\v2\x1c.customerpurchase.v1.ProductR\aproduct\x12\x14\n" +
+	"\x05total\x18\x03 \x01(\x05R\x05total\x12\x1a\n" +
+	"\bquantity\x18\x04 \x01(\x05R\bquantity\"[\n" +
+	"\x05Items\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x123\n" +
+	"\x05items\x18\x02 \x03(\v2\x1d.customerpurchase.v1.CartItemR\x05items\"\xb8\x01\n" +
+	"\x13CreateIntentRequest\x12:\n" +
+	"\x06target\x18\x01 \x01(\x0e2\".customerpurchase.v1.PaymentTargetR\x06target\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x02 \x01(\tR\tsessionId\x12\x14\n" +
+	"\x05total\x18\x03 \x01(\x02R\x05total\x120\n" +
+	"\x05items\x18\x04 \x01(\v2\x1a.customerpurchase.v1.ItemsR\x05items\"&\n" +
+	"\x14CreateIntentResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\x84\x02\n" +
+	"\fShipmentInfo\x12\x1c\n" +
+	"\tfirstname\x18\x01 \x01(\tR\tfirstname\x12\x1a\n" +
+	"\blastname\x18\x02 \x01(\tR\blastname\x12!\n" +
+	"\faddress_line\x18\x03 \x01(\tR\vaddressLine\x12\x12\n" +
+	"\x04city\x18\x04 \x01(\tR\x04city\x12\x18\n" +
+	"\acountry\x18\x05 \x01(\tR\acountry\x12\x1f\n" +
+	"\vpostal_code\x18\x06 \x01(\tR\n" +
+	"postalCode\x12\x14\n" +
+	"\x05state\x18\a \x01(\tR\x05state\x12\x14\n" +
+	"\x05email\x18\b \x01(\tR\x05email\x12\x1c\n" +
+	"\ttelephone\x18\t \x01(\tR\ttelephone\"\xf3\x02\n" +
+	"\x13UpdateIntentRequest\x12:\n" +
+	"\x06target\x18\x01 \x01(\x0e2\".customerpurchase.v1.PaymentTargetR\x06target\x12*\n" +
+	"\x11payment_intent_id\x18\x02 \x01(\tR\x0fpaymentIntentId\x12\x1f\n" +
+	"\vcustomer_id\x18\x03 \x01(\tR\n" +
+	"customerId\x120\n" +
+	"\x05items\x18\x04 \x03(\v2\x1a.customerpurchase.v1.ItemsR\x05items\x12\x14\n" +
+	"\x05total\x18\x05 \x01(\x02R\x05total\x12=\n" +
+	"\bshipment\x18\x06 \x01(\v2!.customerpurchase.v1.ShipmentInfoR\bshipment\x12%\n" +
+	"\x0epayment_method\x18\a \x01(\tR\rpaymentMethod\x12%\n" +
+	"\x0ecustomer_email\x18\b \x01(\tR\rcustomerEmail\"\x16\n" +
+	"\x14UpdateIntentResponse\"\x85\x02\n" +
+	"\x14CaptureIntentRequest\x12:\n" +
+	"\x06target\x18\x01 \x01(\x0e2\".customerpurchase.v1.PaymentTargetR\x06target\x12*\n" +
+	"\x11payment_intent_id\x18\x02 \x01(\tR\x0fpaymentIntentId\x12\x1f\n" +
+	"\vcustomer_id\x18\x03 \x01(\tR\n" +
+	"customerId\x12\x12\n" +
+	"\x04card\x18\x04 \x01(\tR\x04card\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x05 \x01(\tR\tsessionId\x12\x1b\n" +
+	"\tclient_ip\x18\x06 \x01(\tR\bclientIp\x12\x14\n" +
+	"\x05token\x18\a \x01(\tR\x05token\"\x17\n" +
+	"\x15CaptureIntentResponse*e\n" +
 	"\rPaymentTarget\x12\x1e\n" +
 	"\x1aPAYMENT_TARGET_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15PAYMENT_TARGET_STRIPE\x10\x01\x12\x19\n" +
-	"\x15PAYMENT_TARGET_KLARNA\x10\x022\xea\x01\n" +
-	"\x0fPurchaseService\x12i\n" +
-	"\x0eCreatePurchase\x12*.customerpurchase.v1.CreatePurchaseRequest\x1a+.customerpurchase.v1.CreatePurchaseResponse\x12l\n" +
-	"\x0fGetCustomerInfo\x12+.customerpurchase.v1.GetCustomerInfoRequest\x1a,.customerpurchase.v1.GetCustomerInfoResponseB\xd6\x01\n" +
+	"\x15PAYMENT_TARGET_KLARNA\x10\x022\xc3\x02\n" +
+	"\x0fPurchaseService\x12c\n" +
+	"\fCreateIntent\x12(.customerpurchase.v1.CreateIntentRequest\x1a).customerpurchase.v1.CreateIntentResponse\x12c\n" +
+	"\fUpdateIntent\x12(.customerpurchase.v1.UpdateIntentRequest\x1a).customerpurchase.v1.UpdateIntentResponse\x12f\n" +
+	"\rCaptureIntent\x12).customerpurchase.v1.CaptureIntentRequest\x1a*.customerpurchase.v1.CaptureIntentResponseB\xd6\x01\n" +
 	"\x17com.customerpurchase.v1B\x15CustomerpurchaseProtoP\x01Z7ecommercehub/gen/customerpurchase/v1;customerpurchasev1\xa2\x02\x03CXX\xaa\x02\x13Customerpurchase.V1\xca\x02\x13Customerpurchase\\V1\xe2\x02\x1fCustomerpurchase\\V1\\GPBMetadata\xea\x02\x14Customerpurchase::V1b\x06proto3"
 
 var (
@@ -299,25 +944,42 @@ func file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP() []byte {
 }
 
 var file_customerpurchase_v1_customerpurchase_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_customerpurchase_v1_customerpurchase_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_customerpurchase_v1_customerpurchase_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_customerpurchase_v1_customerpurchase_proto_goTypes = []any{
-	(PaymentTarget)(0),              // 0: customerpurchase.v1.PaymentTarget
-	(*CreatePurchaseRequest)(nil),   // 1: customerpurchase.v1.CreatePurchaseRequest
-	(*CreatePurchaseResponse)(nil),  // 2: customerpurchase.v1.CreatePurchaseResponse
-	(*GetCustomerInfoRequest)(nil),  // 3: customerpurchase.v1.GetCustomerInfoRequest
-	(*GetCustomerInfoResponse)(nil), // 4: customerpurchase.v1.GetCustomerInfoResponse
+	(PaymentTarget)(0),            // 0: customerpurchase.v1.PaymentTarget
+	(*MainImage)(nil),             // 1: customerpurchase.v1.MainImage
+	(*Product)(nil),               // 2: customerpurchase.v1.Product
+	(*CartItem)(nil),              // 3: customerpurchase.v1.CartItem
+	(*Items)(nil),                 // 4: customerpurchase.v1.Items
+	(*CreateIntentRequest)(nil),   // 5: customerpurchase.v1.CreateIntentRequest
+	(*CreateIntentResponse)(nil),  // 6: customerpurchase.v1.CreateIntentResponse
+	(*ShipmentInfo)(nil),          // 7: customerpurchase.v1.ShipmentInfo
+	(*UpdateIntentRequest)(nil),   // 8: customerpurchase.v1.UpdateIntentRequest
+	(*UpdateIntentResponse)(nil),  // 9: customerpurchase.v1.UpdateIntentResponse
+	(*CaptureIntentRequest)(nil),  // 10: customerpurchase.v1.CaptureIntentRequest
+	(*CaptureIntentResponse)(nil), // 11: customerpurchase.v1.CaptureIntentResponse
 }
 var file_customerpurchase_v1_customerpurchase_proto_depIdxs = []int32{
-	0, // 0: customerpurchase.v1.CreatePurchaseRequest.target:type_name -> customerpurchase.v1.PaymentTarget
-	1, // 1: customerpurchase.v1.PurchaseService.CreatePurchase:input_type -> customerpurchase.v1.CreatePurchaseRequest
-	3, // 2: customerpurchase.v1.PurchaseService.GetCustomerInfo:input_type -> customerpurchase.v1.GetCustomerInfoRequest
-	2, // 3: customerpurchase.v1.PurchaseService.CreatePurchase:output_type -> customerpurchase.v1.CreatePurchaseResponse
-	4, // 4: customerpurchase.v1.PurchaseService.GetCustomerInfo:output_type -> customerpurchase.v1.GetCustomerInfoResponse
-	3, // [3:5] is the sub-list for method output_type
-	1, // [1:3] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	1,  // 0: customerpurchase.v1.Product.main_image:type_name -> customerpurchase.v1.MainImage
+	2,  // 1: customerpurchase.v1.CartItem.product:type_name -> customerpurchase.v1.Product
+	3,  // 2: customerpurchase.v1.Items.items:type_name -> customerpurchase.v1.CartItem
+	0,  // 3: customerpurchase.v1.CreateIntentRequest.target:type_name -> customerpurchase.v1.PaymentTarget
+	4,  // 4: customerpurchase.v1.CreateIntentRequest.items:type_name -> customerpurchase.v1.Items
+	0,  // 5: customerpurchase.v1.UpdateIntentRequest.target:type_name -> customerpurchase.v1.PaymentTarget
+	4,  // 6: customerpurchase.v1.UpdateIntentRequest.items:type_name -> customerpurchase.v1.Items
+	7,  // 7: customerpurchase.v1.UpdateIntentRequest.shipment:type_name -> customerpurchase.v1.ShipmentInfo
+	0,  // 8: customerpurchase.v1.CaptureIntentRequest.target:type_name -> customerpurchase.v1.PaymentTarget
+	5,  // 9: customerpurchase.v1.PurchaseService.CreateIntent:input_type -> customerpurchase.v1.CreateIntentRequest
+	8,  // 10: customerpurchase.v1.PurchaseService.UpdateIntent:input_type -> customerpurchase.v1.UpdateIntentRequest
+	10, // 11: customerpurchase.v1.PurchaseService.CaptureIntent:input_type -> customerpurchase.v1.CaptureIntentRequest
+	6,  // 12: customerpurchase.v1.PurchaseService.CreateIntent:output_type -> customerpurchase.v1.CreateIntentResponse
+	9,  // 13: customerpurchase.v1.PurchaseService.UpdateIntent:output_type -> customerpurchase.v1.UpdateIntentResponse
+	11, // 14: customerpurchase.v1.PurchaseService.CaptureIntent:output_type -> customerpurchase.v1.CaptureIntentResponse
+	12, // [12:15] is the sub-list for method output_type
+	9,  // [9:12] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_customerpurchase_v1_customerpurchase_proto_init() }
@@ -331,7 +993,7 @@ func file_customerpurchase_v1_customerpurchase_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_customerpurchase_v1_customerpurchase_proto_rawDesc), len(file_customerpurchase_v1_customerpurchase_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   4,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

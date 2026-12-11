@@ -19,16 +19,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PurchaseService_CreatePurchase_FullMethodName  = "/customerpurchase.v1.PurchaseService/CreatePurchase"
-	PurchaseService_GetCustomerInfo_FullMethodName = "/customerpurchase.v1.PurchaseService/GetCustomerInfo"
+	PurchaseService_CreateIntent_FullMethodName  = "/customerpurchase.v1.PurchaseService/CreateIntent"
+	PurchaseService_UpdateIntent_FullMethodName  = "/customerpurchase.v1.PurchaseService/UpdateIntent"
+	PurchaseService_CaptureIntent_FullMethodName = "/customerpurchase.v1.PurchaseService/CaptureIntent"
 )
 
 // PurchaseServiceClient is the client API for PurchaseService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type PurchaseServiceClient interface {
-	CreatePurchase(ctx context.Context, in *CreatePurchaseRequest, opts ...grpc.CallOption) (*CreatePurchaseResponse, error)
-	GetCustomerInfo(ctx context.Context, in *GetCustomerInfoRequest, opts ...grpc.CallOption) (*GetCustomerInfoResponse, error)
+	CreateIntent(ctx context.Context, in *CreateIntentRequest, opts ...grpc.CallOption) (*CreateIntentResponse, error)
+	UpdateIntent(ctx context.Context, in *UpdateIntentRequest, opts ...grpc.CallOption) (*UpdateIntentResponse, error)
+	CaptureIntent(ctx context.Context, in *CaptureIntentRequest, opts ...grpc.CallOption) (*CaptureIntentResponse, error)
 }
 
 type purchaseServiceClient struct {
@@ -39,20 +41,30 @@ func NewPurchaseServiceClient(cc grpc.ClientConnInterface) PurchaseServiceClient
 	return &purchaseServiceClient{cc}
 }
 
-func (c *purchaseServiceClient) CreatePurchase(ctx context.Context, in *CreatePurchaseRequest, opts ...grpc.CallOption) (*CreatePurchaseResponse, error) {
+func (c *purchaseServiceClient) CreateIntent(ctx context.Context, in *CreateIntentRequest, opts ...grpc.CallOption) (*CreateIntentResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreatePurchaseResponse)
-	err := c.cc.Invoke(ctx, PurchaseService_CreatePurchase_FullMethodName, in, out, cOpts...)
+	out := new(CreateIntentResponse)
+	err := c.cc.Invoke(ctx, PurchaseService_CreateIntent_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *purchaseServiceClient) GetCustomerInfo(ctx context.Context, in *GetCustomerInfoRequest, opts ...grpc.CallOption) (*GetCustomerInfoResponse, error) {
+func (c *purchaseServiceClient) UpdateIntent(ctx context.Context, in *UpdateIntentRequest, opts ...grpc.CallOption) (*UpdateIntentResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetCustomerInfoResponse)
-	err := c.cc.Invoke(ctx, PurchaseService_GetCustomerInfo_FullMethodName, in, out, cOpts...)
+	out := new(UpdateIntentResponse)
+	err := c.cc.Invoke(ctx, PurchaseService_UpdateIntent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *purchaseServiceClient) CaptureIntent(ctx context.Context, in *CaptureIntentRequest, opts ...grpc.CallOption) (*CaptureIntentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaptureIntentResponse)
+	err := c.cc.Invoke(ctx, PurchaseService_CaptureIntent_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -63,8 +75,9 @@ func (c *purchaseServiceClient) GetCustomerInfo(ctx context.Context, in *GetCust
 // All implementations must embed UnimplementedPurchaseServiceServer
 // for forward compatibility.
 type PurchaseServiceServer interface {
-	CreatePurchase(context.Context, *CreatePurchaseRequest) (*CreatePurchaseResponse, error)
-	GetCustomerInfo(context.Context, *GetCustomerInfoRequest) (*GetCustomerInfoResponse, error)
+	CreateIntent(context.Context, *CreateIntentRequest) (*CreateIntentResponse, error)
+	UpdateIntent(context.Context, *UpdateIntentRequest) (*UpdateIntentResponse, error)
+	CaptureIntent(context.Context, *CaptureIntentRequest) (*CaptureIntentResponse, error)
 	mustEmbedUnimplementedPurchaseServiceServer()
 }
 
@@ -75,11 +88,14 @@ type PurchaseServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedPurchaseServiceServer struct{}
 
-func (UnimplementedPurchaseServiceServer) CreatePurchase(context.Context, *CreatePurchaseRequest) (*CreatePurchaseResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreatePurchase not implemented")
+func (UnimplementedPurchaseServiceServer) CreateIntent(context.Context, *CreateIntentRequest) (*CreateIntentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateIntent not implemented")
 }
-func (UnimplementedPurchaseServiceServer) GetCustomerInfo(context.Context, *GetCustomerInfoRequest) (*GetCustomerInfoResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetCustomerInfo not implemented")
+func (UnimplementedPurchaseServiceServer) UpdateIntent(context.Context, *UpdateIntentRequest) (*UpdateIntentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateIntent not implemented")
+}
+func (UnimplementedPurchaseServiceServer) CaptureIntent(context.Context, *CaptureIntentRequest) (*CaptureIntentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CaptureIntent not implemented")
 }
 func (UnimplementedPurchaseServiceServer) mustEmbedUnimplementedPurchaseServiceServer() {}
 func (UnimplementedPurchaseServiceServer) testEmbeddedByValue()                         {}
@@ -102,38 +118,56 @@ func RegisterPurchaseServiceServer(s grpc.ServiceRegistrar, srv PurchaseServiceS
 	s.RegisterService(&PurchaseService_ServiceDesc, srv)
 }
 
-func _PurchaseService_CreatePurchase_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreatePurchaseRequest)
+func _PurchaseService_CreateIntent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateIntentRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(PurchaseServiceServer).CreatePurchase(ctx, in)
+		return srv.(PurchaseServiceServer).CreateIntent(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: PurchaseService_CreatePurchase_FullMethodName,
+		FullMethod: PurchaseService_CreateIntent_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PurchaseServiceServer).CreatePurchase(ctx, req.(*CreatePurchaseRequest))
+		return srv.(PurchaseServiceServer).CreateIntent(ctx, req.(*CreateIntentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _PurchaseService_GetCustomerInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetCustomerInfoRequest)
+func _PurchaseService_UpdateIntent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateIntentRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(PurchaseServiceServer).GetCustomerInfo(ctx, in)
+		return srv.(PurchaseServiceServer).UpdateIntent(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: PurchaseService_GetCustomerInfo_FullMethodName,
+		FullMethod: PurchaseService_UpdateIntent_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PurchaseServiceServer).GetCustomerInfo(ctx, req.(*GetCustomerInfoRequest))
+		return srv.(PurchaseServiceServer).UpdateIntent(ctx, req.(*UpdateIntentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PurchaseService_CaptureIntent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CaptureIntentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PurchaseServiceServer).CaptureIntent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PurchaseService_CaptureIntent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PurchaseServiceServer).CaptureIntent(ctx, req.(*CaptureIntentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -146,12 +180,16 @@ var PurchaseService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*PurchaseServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "CreatePurchase",
-			Handler:    _PurchaseService_CreatePurchase_Handler,
+			MethodName: "CreateIntent",
+			Handler:    _PurchaseService_CreateIntent_Handler,
 		},
 		{
-			MethodName: "GetCustomerInfo",
-			Handler:    _PurchaseService_GetCustomerInfo_Handler,
+			MethodName: "UpdateIntent",
+			Handler:    _PurchaseService_UpdateIntent_Handler,
+		},
+		{
+			MethodName: "CaptureIntent",
+			Handler:    _PurchaseService_CaptureIntent_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

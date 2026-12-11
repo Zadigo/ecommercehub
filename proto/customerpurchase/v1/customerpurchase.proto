@@ -3,8 +3,9 @@ syntax = "proto3";
 package customerpurchase.v1;
 
 service PurchaseService {
-    rpc CreatePurchase (CreatePurchaseRequest) returns (CreatePurchaseResponse);
-    rpc GetCustomerInfo (GetCustomerInfoRequest) returns (GetCustomerInfoResponse);
+    rpc CreateIntent (CreateIntentRequest) returns (CreateIntentResponse);
+    rpc UpdateIntent (UpdateIntentRequest) returns (UpdateIntentResponse);
+    rpc CaptureIntent (CaptureIntentRequest) returns (CaptureIntentResponse);
 }
 
 enum PaymentTarget {
@@ -13,29 +14,88 @@ enum PaymentTarget {
     PAYMENT_TARGET_KLARNA = 2;
 }
 
+message MainImage {
+    string name = 1;
+    string variant = 2;
+    string thumbnail = 3;
+    bool is_main_image = 4;
+    string original = 5;
+    string created_on = 6;
+}
+
+message Product {
+    string id = 1;
+    string name = 2;
+    MainImage main_image = 3;
+    int32 price = 4;
+    int32 sale_price = 5;
+    int32 unit_price = 6;
+}
+
+message CartItem {
+    string size = 1;
+    Product product = 2;
+    int32 total = 3;
+    int32 quantity = 4;
+}
+
+message Items {
+    string session_id = 1;
+    repeated CartItem items = 2;
+}
+
 /**
  * Request used to create a new purchase using a selected
  * payment method. The backends listen to these requests and if the
  * backend that matches the target will handle it.
  */
-message CreatePurchaseRequest {
-    repeated string product_ids = 1; // A list of product IDs for the payment
-    PaymentTarget target = 2; // The payment method to use e.g. Stripe, Klarna
+message CreateIntentRequest {
+    PaymentTarget target = 1; // The payment method to use e.g. Stripe, Klarna
+    string session_id = 2; // The session ID for the cart
+    float total = 3;
+    Items items = 4; // The items in the cart
 }
 
-message CreatePurchaseResponse {
+message CreateIntentResponse {
     string id = 1;
 }
+
+message ShipmentInfo {
+    string firstname = 1;
+    string lastname = 2;
+    string address_line = 3;
+    string city = 4;
+    string country = 5;
+    string postal_code = 6;
+    string state = 7;
+    string email = 8;
+    string telephone = 9;
+}
+
+message UpdateIntentRequest {
+    PaymentTarget target = 1; // The payment method to use e.g. Stripe, Klarna
+    string payment_intent_id = 2;
+    string customer_id = 3;
+    repeated Items items = 4;
+    float total = 5;
+    ShipmentInfo shipment = 6;
+    string payment_method = 7;
+    string customer_email = 8;
+}
+
+message UpdateIntentResponse {}
 
 /**
- * Request to get customer information that can be
- * used to auto-complete customer information on certain
- * backends like Stripe (e.g. email, delivery address)
+ * Data for capturing a payment
  */
-message GetCustomerInfoRequest {
-    string id = 1;
+message CaptureIntentRequest {
+    PaymentTarget target = 1; // The payment method to use e.g. Stripe, Klarna
+    string payment_intent_id = 2;
+    string customer_id = 3;
+    string card = 4;
+    string session_id = 5;
+    string client_ip = 6;
+    string token = 7;
 }
 
-message GetCustomerInfoResponse {
-    string id = 1;
-}
+message CaptureIntentResponse {}
