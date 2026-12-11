@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"strconv"
 	"stripeapi/internal/models"
-	"stripeapi/utils"
+	"stripeapi/internal/utils"
 	"time"
 
 	"github.com/go-chi/chi/v5"

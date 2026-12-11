@@ -4,7 +4,6 @@ import (
 	"context"
 	pb "ecommercehub/gen/customerpurchase/v1"
 	"fmt"
-	"log"
 	"log/slog"
 	"os"
 	"stripeapi/internal/backend"
@@ -151,7 +150,9 @@ func (p *PurchaseServices) UpdateIntent(ctx context.Context, req *pb.UpdateInten
 	redisHandler := NewPaymentRedis(client)
 	err = redisHandler.UpdatePaymentIntent(ctx, intent)
 	if err != nil {
-		log.Printf("❌ Failed to update payment intent in Redis: %v", err)
+		utils.RedisPaymentProfiler.Inc()
+		slog.Error("Failed to store payment intent in Redis", "error", err)
+		return nil, err
 	}
 
 	return &pb.UpdateIntentResponse{
@@ -169,6 +170,8 @@ func (p *PurchaseServices) CaptureIntent(ctx context.Context, req *pb.CaptureInt
 	}
 	customer, err := api.PaymentClient.V1Customers.Update(ctx, req.CustomerId, updateCustomerData)
 	if err != nil {
+		utils.StripeClientProfiler.Inc()
+		slog.Error("Failed to update customer", "error", err)
 		return nil, err
 	}
 
@@ -179,6 +182,8 @@ func (p *PurchaseServices) CaptureIntent(ctx context.Context, req *pb.CaptureInt
 	})
 
 	if err != nil {
+		utils.StripePaymentProfiler.WithLabelValues("capture").Inc()
+		slog.Error("Failed to capture intent", "error", err)
 		return nil, err
 	}
 
@@ -189,7 +194,9 @@ func (p *PurchaseServices) CaptureIntent(ctx context.Context, req *pb.CaptureInt
 	redisHandler := NewPaymentRedis(client)
 	err = redisHandler.UpdatePaymentIntent(ctx, intent)
 	if err != nil {
-		log.Printf("❌ Failed to update payment intent in Redis: %v", err)
+		utils.RedisPaymentProfiler.Inc()
+		slog.Error("Failed to connect to Redis", "error", err)
+		return nil, err
 	}
 
 	return &pb.CaptureIntentResponse{

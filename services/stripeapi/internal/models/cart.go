@@ -1,6 +1,7 @@
 package models
 
 import (
+	pb "ecommercehub/gen/customerpurchase/v1"
 	"time"
 
 	"github.com/stripe/stripe-go/v85"
@@ -56,7 +57,7 @@ type CartItems struct {
 // CreateLineItems converts the CartItems into a slice of Stripe line item parameters. This is used to create
 // line items in the payment intent and to provide detailed information about the purchase in the
 // payment intent metadata.
-func CreateLineItems(intialItems []CartItem) []*stripe.PaymentIntentCreateAmountDetailsLineItemParams {
+func CreateLineItems(intialItems []*pb.CartItem) []*stripe.PaymentIntentCreateAmountDetailsLineItemParams {
 	items := []*stripe.PaymentIntentCreateAmountDetailsLineItemParams{}
 	for _, item := range intialItems {
 		items = append(items, &stripe.PaymentIntentCreateAmountDetailsLineItemParams{
@@ -74,13 +75,13 @@ func CreateLineItems(intialItems []CartItem) []*stripe.PaymentIntentCreateAmount
 	return items
 }
 
-func UpdateLineItems(intialItems []CartItem) []*stripe.PaymentIntentUpdateAmountDetailsLineItemParams {
+func UpdateLineItems(initialItems []*pb.CartItem) []*stripe.PaymentIntentUpdateAmountDetailsLineItemParams {
 	items := []*stripe.PaymentIntentUpdateAmountDetailsLineItemParams{}
-	for _, item := range intialItems {
+	for _, item := range initialItems {
 		items = append(items, &stripe.PaymentIntentUpdateAmountDetailsLineItemParams{
 			Quantity:    &item.Quantity,
 			ProductName: &item.Product.Name,
-			UnitCost:    stripe.Int64(item.Product.UnitPrice * 100),
+			UnitCost:    new(item.Product.UnitPrice * 100),
 			// DiscountAmount: &item.Size.VariantPrice,
 			// ProductCode: &item.Size.Name,
 			UnitOfMeasure: &item.Size.Metric,

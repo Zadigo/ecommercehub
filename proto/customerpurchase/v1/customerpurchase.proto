@@ -27,21 +27,24 @@ message Product {
     string id = 1;
     string name = 2;
     MainImage main_image = 3;
-    int32 price = 4;
-    int32 sale_price = 5;
-    int32 unit_price = 6;
+    int64 price = 4;
+    int64 sale_price = 5;
+    int64 unit_price = 6;
+}
+
+message SizeItem {
+    string name = 1;
+    string metric = 2;
+    bool active = 3;
+    bool availability = 4;
+    int64 variant_price = 5;
 }
 
 message CartItem {
-    string size = 1;
+    SizeItem size = 1;
     Product product = 2;
-    int32 total = 3;
-    int32 quantity = 4;
-}
-
-message Items {
-    string session_id = 1;
-    repeated CartItem items = 2;
+    int64 total = 3;
+    int64 quantity = 4;
 }
 
 /**
@@ -53,7 +56,7 @@ message CreateIntentRequest {
     PaymentTarget target = 1; // The payment method to use e.g. Stripe, Klarna
     string session_id = 2; // The session ID for the cart
     float total = 3;
-    Items items = 4; // The items in the cart
+    repeated CartItem items = 4; // The items in the cart
 }
 
 message CreateIntentResponse {
@@ -78,7 +81,7 @@ message UpdateIntentRequest {
     PaymentTarget target = 1; // The payment method to use e.g. Stripe, Klarna
     string payment_intent_id = 2;
     string customer_id = 3;
-    repeated Items items = 4;
+    repeated CartItem items = 4;
     float total = 5;
     ShipmentInfo shipment = 6;
     string payment_method = 7;
