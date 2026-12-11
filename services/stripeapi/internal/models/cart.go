@@ -56,9 +56,9 @@ type CartItems struct {
 // CreateLineItems converts the CartItems into a slice of Stripe line item parameters. This is used to create
 // line items in the payment intent and to provide detailed information about the purchase in the
 // payment intent metadata.
-func (c *CartItems) CreateLineItems() []*stripe.PaymentIntentCreateAmountDetailsLineItemParams {
+func CreateLineItems(intialItems []CartItem) []*stripe.PaymentIntentCreateAmountDetailsLineItemParams {
 	items := []*stripe.PaymentIntentCreateAmountDetailsLineItemParams{}
-	for _, item := range c.Items {
+	for _, item := range intialItems {
 		items = append(items, &stripe.PaymentIntentCreateAmountDetailsLineItemParams{
 			Quantity:    &item.Quantity,
 			ProductName: &item.Product.Name,
@@ -74,9 +74,9 @@ func (c *CartItems) CreateLineItems() []*stripe.PaymentIntentCreateAmountDetails
 	return items
 }
 
-func (c *CartItems) UpdateLineItems() []*stripe.PaymentIntentUpdateAmountDetailsLineItemParams {
+func UpdateLineItems(intialItems []CartItem) []*stripe.PaymentIntentUpdateAmountDetailsLineItemParams {
 	items := []*stripe.PaymentIntentUpdateAmountDetailsLineItemParams{}
-	for _, item := range c.Items {
+	for _, item := range intialItems {
 		items = append(items, &stripe.PaymentIntentUpdateAmountDetailsLineItemParams{
 			Quantity:    &item.Quantity,
 			ProductName: &item.Product.Name,

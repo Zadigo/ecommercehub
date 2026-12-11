@@ -58,6 +58,8 @@ message CreateIntentRequest {
 
 message CreateIntentResponse {
     string id = 1;
+    string payment_intent_id = 2;
+    string message = 3;
 }
 
 message ShipmentInfo {
@@ -80,10 +82,13 @@ message UpdateIntentRequest {
     float total = 5;
     ShipmentInfo shipment = 6;
     string payment_method = 7;
-    string customer_email = 8;
+    string email = 8;
 }
 
-message UpdateIntentResponse {}
+message UpdateIntentResponse {
+    string payment_intent_id = 1;
+    string message = 2;
+}
 
 /**
  * Data for capturing a payment

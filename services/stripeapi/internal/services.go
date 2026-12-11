@@ -3,11 +3,11 @@ package internal
 import (
 	"context"
 	pb "ecommercehub/gen/customerpurchase/v1"
-	"encoding/json"
 	"fmt"
 	"log"
-	"net/http"
 	"os"
+	"stripeapi/internal/backend"
+	"stripeapi/internal/models"
 	"uuid"
 
 	"github.com/stripe/stripe-go/v85"
@@ -54,25 +54,7 @@ func (p *PurchaseServices) CreateIntent(ctx context.Context, req *pb.CreateInten
 	// 	}
 	// }
 
-	errorHandler := NewHttpErrorHandler(w)
-
-	data := CreatePaymentIntentRequest{}
-	err := json.NewDecoder(r.Body).Decode(&data)
-	if err != nil {
-		message := utils.DefaultErrorResponse{Detail: "Invalid request payload", Message: err.Error()}
-		utils.JsonResponse(w, message, http.StatusBadRequest)
-		return
-	}
-
-	// TODO: Session ID should be JWT token in order to be able to verify
-	// its authenticity and prevent malicious users from creating payment intents
-	// with random session IDs. The JWT token should contain the session ID and any other
-	// relevant information that we might need to create the payment intent. We can then verify the
-	// JWT token using a secret key and extract the session ID from it to create the payment intent.
-	if data.SessionId == "" {
-		errorHandler.InvalidSessionIdError(err)
-		return
-	}
+	api := &PaymentApi{}
 
 	options := &stripe.PaymentIntentCreateParams{
 		// Customer:    stripe.String(customerID),
@@ -86,146 +68,122 @@ func (p *PurchaseServices) CreateIntent(ctx context.Context, req *pb.CreateInten
 		Metadata:         map[string]string{"sessionId": req.SessionId},
 		SetupFutureUsage: stripe.String("off_session"),
 		AmountDetails: &stripe.PaymentIntentCreateAmountDetailsParams{
-			LineItems: req.Items,
+			LineItems: models.CreateLineItems(req.Items),
 		},
 		PaymentMethodTypes: []*string{
 			stripe.String("card"),
 		},
 	}
 
-	if data.Total > 0 {
-		// Only set the amount if it's greater than 0 in order to avoid
-		// raising an error from Stripe since the amount is required when
-		// creating a payment intent.
-		options.Amount = stripe.Int64(int64(data.Total * 100)) // Convert to cents
+	if req.Total > 0 {
+		options.Amount = stripe.Int64(int64(req.Total * 100))
 	}
 
-	intent, err := p.PaymentClient.V1PaymentIntents.Create(p.Ctx, options)
+	intent, err := api.PaymentClient.V1PaymentIntents.Create(ctx, options)
 	if err != nil {
 		log.Printf("❌ Failed to create payment intent: %v", err)
-		errorHandler.PaymentIntentCreationError(err)
-		return
+		return nil, err
+	}
+
+	client, err := backend.CreateRedisConnection(ctx)
+	if err != nil {
+		return nil, err
 	}
 
 	// Store the payment intent in Redis
-	redisHandler := NewPaymentRedis(p.App.GetServer().GetOptions().Redis)
+	redisHandler := NewPaymentRedis(client)
 	err = redisHandler.SetPaymentIntent(intent)
 	if err != nil {
 		log.Printf("❌ Failed to store payment intent in Redis: %v", err)
+		return nil, err
 	}
-
-	responseData := map[string]string{
-		"paymentIntentId": intent.ID,
-		"message":         "Payment intent created successfully",
-	}
-
-	return &pb.CreateIntentResponse{Id: uuid.NewV7().String()}, nil
+	return &pb.CreateIntentResponse{
+		Id:              uuid.NewV7().String(),
+		PaymentIntentId: intent.ID,
+		Message:         "Payment intent created successfully",
+	}, nil
 }
 
 func (p *PurchaseServices) UpdateIntent(ctx context.Context, req *pb.UpdateIntentRequest) (*pb.UpdateIntentResponse, error) {
-	errorHandler := NewHttpErrorHandler(w)
-
-	data := UpdatePaymentIntentRequest{}
-	err := json.NewDecoder(r.Body).Decode(&data)
-	if err != nil {
-		errorHandler.InvalidBodyError(err)
-		return
-	}
-
-	if data.PaymentIntentData.PaymentIntentID == "" {
-		errorHandler.PaymentIntentMissingError()
-		return
-	}
+	api := &PaymentApi{}
 
 	params := &stripe.PaymentIntentUpdateParams{
 		// Update the customer ID when the user creates an account
 		// and we have a valid customer ID to associate with the payment intent.
-		Customer:     stripe.String(data.CustomerID),
-		Amount:       stripe.Int64(int64(data.Total * 100)), // Convert to cents
-		ReceiptEmail: stripe.String(data.Shipment.Email),
+		Customer:     stripe.String(req.CustomerId),
+		Amount:       stripe.Int64(int64(req.Total * 100)), // Convert to cents
+		ReceiptEmail: stripe.String(req.Email),
 		AmountDetails: &stripe.PaymentIntentUpdateAmountDetailsParams{
-			LineItems: data.Items.UpdateLineItems(),
+			LineItems: models.UpdateLineItems(req.Items),
 		},
 		Shipping: &stripe.ShippingDetailsParams{
-			Name:  stripe.String(fmt.Sprintf("%s %s", data.Shipment.Firstname, data.Shipment.Lastname)),
-			Phone: stripe.String(data.Shipment.Telephone),
+			Name:  stripe.String(fmt.Sprintf("%s %s", req.Shipment.Firstname, req.Shipment.Lastname)),
+			Phone: stripe.String(req.Shipment.Telephone),
 			Address: &stripe.AddressParams{
-				City:       stripe.String(data.Shipment.City),
-				Country:    stripe.String(data.Shipment.Country),
-				Line1:      stripe.String(data.Shipment.AddressLine),
+				City:       stripe.String(req.Shipment.City),
+				Country:    stripe.String(req.Shipment.Country),
+				Line1:      stripe.String(req.Shipment.AddressLine),
 				Line2:      stripe.String(""),
-				PostalCode: stripe.String(data.Shipment.PostalCode),
-				State:      stripe.String(data.Shipment.State),
+				PostalCode: stripe.String(req.Shipment.PostalCode),
+				State:      stripe.String(req.Shipment.State),
 			},
 		},
 	}
 
-	intent, err := p.PaymentClient.V1PaymentIntents.Update(p.Ctx, data.PaymentIntentID, params)
+	intent, err := api.PaymentClient.V1PaymentIntents.Update(ctx, req.PaymentIntentId, params)
 	if err != nil {
-		errorHandler.PaymentIntentUpdateError(err)
-		return
+		return nil, err
 	}
 
-	redisHandler := NewPaymentRedis(p.App.GetServer().GetRedisClient())
+	client, err := backend.CreateRedisConnection(ctx)
+	if err != nil {
+		return nil, err
+	}
+	redisHandler := NewPaymentRedis(client)
 	err = redisHandler.UpdatePaymentIntent(intent)
 	if err != nil {
 		log.Printf("❌ Failed to update payment intent in Redis: %v", err)
 	}
 
-	responseData := map[string]string{
-		"paymentIntentId": intent.ID,
-		"message":         "Payment intent updated successfully",
-	}
-
-	utils.JsonResponse(w, responseData, http.StatusOK)
+	return &pb.UpdateIntentResponse{
+		PaymentIntentId: intent.ID,
+		Message:         "Payment intent updated successfully",
+	}, nil
 }
 
 func (p *PurchaseServices) CaptureIntent(ctx context.Context, req *pb.CaptureIntentRequest) (*pb.CaptureIntentRequest, error) {
-	errorHandler := NewHttpErrorHandler(w)
-
-	data := CapturePaymentIntentRequest{}
-	err := json.NewDecoder(r.Body).Decode(&data)
-	if err != nil {
-		errorHandler.InvalidBodyError(err)
-		return
-	}
-
-	if data.PaymentIntentID == "" {
-		errorHandler.PaymentIntentMissingError()
-		return
-	}
+	api := &PaymentApi{}
 
 	// Attach the payment method to the customer
 	updateCustomerData := &stripe.CustomerUpdateParams{
-		Source: stripe.String(data.Token),
+		Source: stripe.String(req.Token),
 	}
-	customer, err := p.PaymentClient.V1Customers.Update(p.Ctx, data.CustomerID, updateCustomerData)
+	customer, err := api.PaymentClient.V1Customers.Update(ctx, req.CustomerId, updateCustomerData)
 	if err != nil {
-		errorHandler.CustomerUpdateError(customer, err)
-		return
+		return nil, err
 	}
 
-	intent, err := p.PaymentClient.V1PaymentIntents.Confirm(p.Ctx, data.PaymentIntentID, &stripe.PaymentIntentConfirmParams{
+	intent, err := api.PaymentClient.V1PaymentIntents.Confirm(ctx, req.PaymentIntentId, &stripe.PaymentIntentConfirmParams{
 		ReturnURL: stripe.String("https://example.com/return_url"),
 		// PaymentMethod: stripe.String("pm_card_mastercard"),
-		PaymentMethod: stripe.String(data.Card),
+		PaymentMethod: stripe.String(req.Card),
 	})
 
 	if err != nil {
-		errorHandler.PaymentIntentCaptureError(err)
-		return
+		return nil, err
 	}
 
-	redisHandler := NewPaymentRedis(p.App.GetServer().GetRedisClient())
+	client, err := backend.CreateRedisConnection(ctx)
+	if err != nil {
+		return nil, err
+	}
+	redisHandler := NewPaymentRedis(client)
 	err = redisHandler.UpdatePaymentIntent(intent)
 	if err != nil {
 		log.Printf("❌ Failed to update payment intent in Redis: %v", err)
 	}
 
-	responseData := map[string]string{
-		"paymentIntentId": intent.ID,
-		"message":         "Payment intent captured successfully",
-	}
-
-	utils.JsonResponse(w, responseData, http.StatusOK)
+	return &pb.CaptureIntentRequest{
+		PaymentIntentId: intent.ID,
+	}, nil
 }

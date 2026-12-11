@@ -431,10 +431,12 @@ func (x *CreateIntentRequest) GetItems() *Items {
 }
 
 type CreateIntentResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	PaymentIntentId string                 `protobuf:"bytes,2,opt,name=payment_intent_id,json=paymentIntentId,proto3" json:"payment_intent_id,omitempty"`
+	Message         string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *CreateIntentResponse) Reset() {
@@ -470,6 +472,20 @@ func (*CreateIntentResponse) Descriptor() ([]byte, []int) {
 func (x *CreateIntentResponse) GetId() string {
 	if x != nil {
 		return x.Id
+	}
+	return ""
+}
+
+func (x *CreateIntentResponse) GetPaymentIntentId() string {
+	if x != nil {
+		return x.PaymentIntentId
+	}
+	return ""
+}
+
+func (x *CreateIntentResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
 	}
 	return ""
 }
@@ -591,7 +607,7 @@ type UpdateIntentRequest struct {
 	Total           float32                `protobuf:"fixed32,5,opt,name=total,proto3" json:"total,omitempty"`
 	Shipment        *ShipmentInfo          `protobuf:"bytes,6,opt,name=shipment,proto3" json:"shipment,omitempty"`
 	PaymentMethod   string                 `protobuf:"bytes,7,opt,name=payment_method,json=paymentMethod,proto3" json:"payment_method,omitempty"`
-	CustomerEmail   string                 `protobuf:"bytes,8,opt,name=customer_email,json=customerEmail,proto3" json:"customer_email,omitempty"`
+	Email           string                 `protobuf:"bytes,8,opt,name=email,proto3" json:"email,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -675,17 +691,19 @@ func (x *UpdateIntentRequest) GetPaymentMethod() string {
 	return ""
 }
 
-func (x *UpdateIntentRequest) GetCustomerEmail() string {
+func (x *UpdateIntentRequest) GetEmail() string {
 	if x != nil {
-		return x.CustomerEmail
+		return x.Email
 	}
 	return ""
 }
 
 type UpdateIntentResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	PaymentIntentId string                 `protobuf:"bytes,1,opt,name=payment_intent_id,json=paymentIntentId,proto3" json:"payment_intent_id,omitempty"`
+	Message         string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *UpdateIntentResponse) Reset() {
@@ -716,6 +734,20 @@ func (x *UpdateIntentResponse) ProtoReflect() protoreflect.Message {
 // Deprecated: Use UpdateIntentResponse.ProtoReflect.Descriptor instead.
 func (*UpdateIntentResponse) Descriptor() ([]byte, []int) {
 	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *UpdateIntentResponse) GetPaymentIntentId() string {
+	if x != nil {
+		return x.PaymentIntentId
+	}
+	return ""
+}
+
+func (x *UpdateIntentResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
 }
 
 // *
@@ -885,9 +917,11 @@ const file_customerpurchase_v1_customerpurchase_proto_rawDesc = "" +
 	"\n" +
 	"session_id\x18\x02 \x01(\tR\tsessionId\x12\x14\n" +
 	"\x05total\x18\x03 \x01(\x02R\x05total\x120\n" +
-	"\x05items\x18\x04 \x01(\v2\x1a.customerpurchase.v1.ItemsR\x05items\"&\n" +
+	"\x05items\x18\x04 \x01(\v2\x1a.customerpurchase.v1.ItemsR\x05items\"l\n" +
 	"\x14CreateIntentResponse\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"\x84\x02\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12*\n" +
+	"\x11payment_intent_id\x18\x02 \x01(\tR\x0fpaymentIntentId\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\"\x84\x02\n" +
 	"\fShipmentInfo\x12\x1c\n" +
 	"\tfirstname\x18\x01 \x01(\tR\tfirstname\x12\x1a\n" +
 	"\blastname\x18\x02 \x01(\tR\blastname\x12!\n" +
@@ -898,7 +932,7 @@ const file_customerpurchase_v1_customerpurchase_proto_rawDesc = "" +
 	"postalCode\x12\x14\n" +
 	"\x05state\x18\a \x01(\tR\x05state\x12\x14\n" +
 	"\x05email\x18\b \x01(\tR\x05email\x12\x1c\n" +
-	"\ttelephone\x18\t \x01(\tR\ttelephone\"\xf3\x02\n" +
+	"\ttelephone\x18\t \x01(\tR\ttelephone\"\xe2\x02\n" +
 	"\x13UpdateIntentRequest\x12:\n" +
 	"\x06target\x18\x01 \x01(\x0e2\".customerpurchase.v1.PaymentTargetR\x06target\x12*\n" +
 	"\x11payment_intent_id\x18\x02 \x01(\tR\x0fpaymentIntentId\x12\x1f\n" +
@@ -907,9 +941,11 @@ const file_customerpurchase_v1_customerpurchase_proto_rawDesc = "" +
 	"\x05items\x18\x04 \x03(\v2\x1a.customerpurchase.v1.ItemsR\x05items\x12\x14\n" +
 	"\x05total\x18\x05 \x01(\x02R\x05total\x12=\n" +
 	"\bshipment\x18\x06 \x01(\v2!.customerpurchase.v1.ShipmentInfoR\bshipment\x12%\n" +
-	"\x0epayment_method\x18\a \x01(\tR\rpaymentMethod\x12%\n" +
-	"\x0ecustomer_email\x18\b \x01(\tR\rcustomerEmail\"\x16\n" +
-	"\x14UpdateIntentResponse\"\x85\x02\n" +
+	"\x0epayment_method\x18\a \x01(\tR\rpaymentMethod\x12\x14\n" +
+	"\x05email\x18\b \x01(\tR\x05email\"\\\n" +
+	"\x14UpdateIntentResponse\x12*\n" +
+	"\x11payment_intent_id\x18\x01 \x01(\tR\x0fpaymentIntentId\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"\x85\x02\n" +
 	"\x14CaptureIntentRequest\x12:\n" +
 	"\x06target\x18\x01 \x01(\x0e2\".customerpurchase.v1.PaymentTargetR\x06target\x12*\n" +
 	"\x11payment_intent_id\x18\x02 \x01(\tR\x0fpaymentIntentId\x12\x1f\n" +
