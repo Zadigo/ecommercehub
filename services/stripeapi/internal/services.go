@@ -5,9 +5,11 @@ import (
 	pb "ecommercehub/gen/customerpurchase/v1"
 	"fmt"
 	"log"
+	"log/slog"
 	"os"
 	"stripeapi/internal/backend"
 	"stripeapi/internal/models"
+	"stripeapi/internal/utils"
 	"uuid"
 
 	"github.com/stripe/stripe-go/v85"
@@ -21,9 +23,12 @@ type PaymentApi struct {
 // from the environment variable.
 func (p *PaymentApi) SetupStripeClient() error {
 	key := os.Getenv("STRIPE_API_KEY")
+
 	if key == "" {
+		utils.StripeClientProfiler.Inc()
 		return fmt.Errorf("STRIPE_API_KEY environment variable is not set")
 	}
+
 	p.PaymentClient = stripe.NewClient(key)
 	return nil
 }
@@ -81,20 +86,24 @@ func (p *PurchaseServices) CreateIntent(ctx context.Context, req *pb.CreateInten
 
 	intent, err := api.PaymentClient.V1PaymentIntents.Create(ctx, options)
 	if err != nil {
-		log.Printf("❌ Failed to create payment intent: %v", err)
+		utils.StripePaymentProfiler.WithLabelValues("create").Inc()
+		slog.Error("Failed to create payment intent", "error", err)
 		return nil, err
 	}
 
 	client, err := backend.CreateRedisConnection(ctx)
 	if err != nil {
+		utils.RedisPaymentProfiler.Inc()
+		slog.Error("Failed to connect to Redis", "error", err)
 		return nil, err
 	}
 
 	// Store the payment intent in Redis
 	redisHandler := NewPaymentRedis(client)
-	err = redisHandler.SetPaymentIntent(intent)
+	err = redisHandler.SetPaymentIntent(ctx, intent)
 	if err != nil {
-		log.Printf("❌ Failed to store payment intent in Redis: %v", err)
+		utils.RedisPaymentProfiler.Inc()
+		slog.Error("Failed to store payment intent in Redis", "error", err)
 		return nil, err
 	}
 	return &pb.CreateIntentResponse{
@@ -140,7 +149,7 @@ func (p *PurchaseServices) UpdateIntent(ctx context.Context, req *pb.UpdateInten
 		return nil, err
 	}
 	redisHandler := NewPaymentRedis(client)
-	err = redisHandler.UpdatePaymentIntent(intent)
+	err = redisHandler.UpdatePaymentIntent(ctx, intent)
 	if err != nil {
 		log.Printf("❌ Failed to update payment intent in Redis: %v", err)
 	}
@@ -151,7 +160,7 @@ func (p *PurchaseServices) UpdateIntent(ctx context.Context, req *pb.UpdateInten
 	}, nil
 }
 
-func (p *PurchaseServices) CaptureIntent(ctx context.Context, req *pb.CaptureIntentRequest) (*pb.CaptureIntentRequest, error) {
+func (p *PurchaseServices) CaptureIntent(ctx context.Context, req *pb.CaptureIntentRequest) (*pb.CaptureIntentResponse, error) {
 	api := &PaymentApi{}
 
 	// Attach the payment method to the customer
@@ -178,12 +187,14 @@ func (p *PurchaseServices) CaptureIntent(ctx context.Context, req *pb.CaptureInt
 		return nil, err
 	}
 	redisHandler := NewPaymentRedis(client)
-	err = redisHandler.UpdatePaymentIntent(intent)
+	err = redisHandler.UpdatePaymentIntent(ctx, intent)
 	if err != nil {
 		log.Printf("❌ Failed to update payment intent in Redis: %v", err)
 	}
 
-	return &pb.CaptureIntentRequest{
-		PaymentIntentId: intent.ID,
+	return &pb.CaptureIntentResponse{
+		Id:              uuid.New().String(),
+		PaymentIntentId: req.PaymentIntentId,
+		CustomerId:      customer.ID,
 	}, nil
 }

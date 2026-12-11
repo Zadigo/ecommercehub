@@ -41,7 +41,9 @@ func recoveryStream(srv any, ss grpc.ServerStream, info *grpc.StreamServerInfo, 
 
 // Default deny: a method that is not listed here is rejected.
 var methodScopes = map[string]string{
-	pb.PurchaseService_CreatePurchase_FullMethodName: "purchase:create",
+	pb.PurchaseService_CreateIntent_FullMethodName:  "intent:create",
+	pb.PurchaseService_UpdateIntent_FullMethodName:  "intent:update",
+	pb.PurchaseService_CaptureIntent_FullMethodName: "intent:capture",
 }
 
 var publicMethods = map[string]struct{}{

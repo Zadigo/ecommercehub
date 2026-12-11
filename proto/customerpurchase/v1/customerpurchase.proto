@@ -103,4 +103,8 @@ message CaptureIntentRequest {
     string token = 7;
 }
 
-message CaptureIntentResponse {}
+message CaptureIntentResponse {
+    string id = 1;
+    string customer_id = 2;
+    string payment_intent_id = 3;
+}

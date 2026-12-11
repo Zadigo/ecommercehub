@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"strconv"
 	"stripeapi/internal/models"
+	"stripeapi/utils"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -93,6 +94,7 @@ func (a *App) Start(ctx context.Context) error {
 		grpc.ChainStreamInterceptor(recoveryStream),
 	)
 
+	utils.NewProfiler(ctx)
 	pb.RegisterPurchaseServiceServer(grpcServer, &PurchaseServices{})
 
 	errCh := make(chan error, 1)

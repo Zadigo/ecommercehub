@@ -845,9 +845,12 @@ func (x *CaptureIntentRequest) GetToken() string {
 }
 
 type CaptureIntentResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	CustomerId      string                 `protobuf:"bytes,2,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	PaymentIntentId string                 `protobuf:"bytes,3,opt,name=payment_intent_id,json=paymentIntentId,proto3" json:"payment_intent_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *CaptureIntentResponse) Reset() {
@@ -878,6 +881,27 @@ func (x *CaptureIntentResponse) ProtoReflect() protoreflect.Message {
 // Deprecated: Use CaptureIntentResponse.ProtoReflect.Descriptor instead.
 func (*CaptureIntentResponse) Descriptor() ([]byte, []int) {
 	return file_customerpurchase_v1_customerpurchase_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *CaptureIntentResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *CaptureIntentResponse) GetCustomerId() string {
+	if x != nil {
+		return x.CustomerId
+	}
+	return ""
+}
+
+func (x *CaptureIntentResponse) GetPaymentIntentId() string {
+	if x != nil {
+		return x.PaymentIntentId
+	}
+	return ""
 }
 
 var File_customerpurchase_v1_customerpurchase_proto protoreflect.FileDescriptor
@@ -955,8 +979,12 @@ const file_customerpurchase_v1_customerpurchase_proto_rawDesc = "" +
 	"\n" +
 	"session_id\x18\x05 \x01(\tR\tsessionId\x12\x1b\n" +
 	"\tclient_ip\x18\x06 \x01(\tR\bclientIp\x12\x14\n" +
-	"\x05token\x18\a \x01(\tR\x05token\"\x17\n" +
-	"\x15CaptureIntentResponse*e\n" +
+	"\x05token\x18\a \x01(\tR\x05token\"t\n" +
+	"\x15CaptureIntentResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\vcustomer_id\x18\x02 \x01(\tR\n" +
+	"customerId\x12*\n" +
+	"\x11payment_intent_id\x18\x03 \x01(\tR\x0fpaymentIntentId*e\n" +
 	"\rPaymentTarget\x12\x1e\n" +
 	"\x1aPAYMENT_TARGET_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15PAYMENT_TARGET_STRIPE\x10\x01\x12\x19\n" +
